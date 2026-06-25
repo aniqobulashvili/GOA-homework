@@ -1,0 +1,37 @@
+.button{
+    background-color: blue;
+}
+
+h1{
+    color: white;
+    font-weight: 400;
+}
+
+table{
+    width: 100%;
+    border-collapse: collapse;
+    background-color: cadetblue;
+}
+
+thead tr{
+    background-color: black;
+    color: white;
+    text-align: left;
+}
+
+th, td{
+    border: 1px solid;
+}
+
+th{
+    font-size: 20px;
+    font-weight: 500;
+}
+
+tbody tr:nth-child(odd){
+    background-color: rgb(165, 163, 163);
+}
+
+tbody tr:hover{
+    background-color: white;
+}

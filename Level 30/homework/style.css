@@ -1,0 +1,115 @@
+.div1{
+    flex-grow: 3;
+}
+
+.div2{
+    flex-grow: 1;
+}
+
+.div3{
+    flex-grow: 1;
+}
+
+.div4{
+    flex-grow: 1;
+}
+
+.div5{
+    flex-grow: 1;
+}
+.div-1{
+    flex-grow: 0;
+}
+
+.div-2{
+    flex-grow: 1;
+}
+
+.div-3{
+    flex-grow: 0;
+}
+
+/* flex-grow ვიყენებთ მაშინ, როდესაც გვინდა შვილმა ბლოკმა შეავსოს კონტეინერში არსებული ცარიელი სივრცე. */
+/* flex-shrink განსაზღვრავს ელემენტის შეკუმშვის უნარს, როდესაც კონტეინერში საკმარისი ადგილი არ არის. */
+/* flex-direction განსაზღვრავს flex-ის მიმართულებას.
+row ელემენტებს განალაგებს ჰორიზონტალურად.
+column ელემენტებს განალაგებს ვერტიკალურად.
+row-reverse ელემენტებს განალაგებს ჰორიზონტალურად და შეაბრუნებს მათ თანმიმდევრიბას.
+column-reverse ელემენტებს განალაგებს ვერტიკალურად და შეაბრუნებს მათ თანმიმდევრობას.*/
+/* flex-wrap განსაზღვრავს გადავიდნენ თუ არა ელემენტები ახალ ხაზზე, მაშინ როდესაც ისინი ჰორიზონტალურ ხაზში აღარ ეტევიან. */
+/*gap ადგენს დაშორებას flex კონტეინერის შვილ ელემენტებს შორის.*/
+
+
+.main{
+    display: flex;
+    width: 400px;
+    height: 200px;
+    gap: 15px;
+    padding: 15px;
+    background-color: rgb(107, 119, 119);
+}
+
+.left-col{
+    flex: 1;
+    background-color: cadetblue;
+}
+
+.right-col{
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.top-row{
+    flex: 1;
+    background-color: cadetblue;
+}
+
+.bottom-row{
+    flex: 1;
+    display: flex;
+    gap: 15px;
+}
+
+.box{
+    flex: 1;
+    background-color: cadetblue;
+}
+
+
+.container-3{
+    display: flex;
+    flex-direction: column;
+    width: 400px;
+    background-color: white;
+    padding: 15px;
+    gap: 13px;
+    border: 2px solid black;
+}
+
+.blocks{
+    display: flex;
+    height: 50x;
+    gap: 13px;
+}
+
+.small{
+    flex-grow: 1;
+}
+
+.med{
+    flex-grow: 2;
+}
+
+.big{
+    flex-grow: 5;
+}
+
+.blocks div{
+    background-color:chartreuse;
+    border: 2px solid black;
+    border-radius: 2px;
+    height: 50px;
+    margin: 2px;
+}

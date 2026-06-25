@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1 Paddock Telemetry & Race Hub</title>
+    <link rel="icon" type="image/png" href="f1-logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,400;0,600;0,700;0,900;1,700;1,900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        :root {
+            --f1-red: #e10600;
+            --f1-black: #15151e;
+            --f1-dark-zinc: #08080a;
+        }
+
+        body {
+            font-family: 'Titillium Web', sans-serif;
+            background-color: var(--f1-dark-zinc);
+        }
+
+        /* Fixed F1 track environment background overlay */
+        .f1-epic-bg {
+            background: 
+                linear-gradient(to bottom, rgba(8, 8, 10, 0.88) 0%, rgba(15, 15, 22, 0.97) 100%),
+                url('https://wallpaperaccess.com/full/563859.jpg') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        /* Glassmorphism panel styling */
+        .f1-glass-panel {
+            background: rgba(21, 21, 30, 0.55);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        /* Authentic F1 asymmetrical accent border cuts */
+        .f1-corner-cut {
+            position: relative;
+        }
+        .f1-corner-cut::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 16px;
+            height: 16px;
+            background: var(--f1-red);
+            clip-path: polygon(100% 0, 0 0, 100% 100%);
+        }
+
+        /* Custom UI Scrollbar styling */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(8, 8, 10, 0.5); }
+        ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--f1-red); }
+    </style>
+</head>
+<body class="text-white min-h-screen f1-epic-bg selection:bg-red-600 selection:text-white">
+
+    <!-- Global Glassmorphic Top Navigation -->
+    <nav class="border-b border-white/5 bg-zinc-950/60 backdrop-blur-xl sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <div class="flex items-center gap-10">
+                    <!-- F1 Main Logo Accent -->
+                    <div class="flex items-center gap-3 cursor-pointer group" onclick="switchView('latest')">
+                        <span class="text-4xl font-black tracking-tighter text-[#e10600] italic transition-transform group-hover:scale-105">F1</span>
+                        <div class="border-l border-white/10 pl-3 h-8 flex flex-col justify-center">
+                            <span class="text-[10px] uppercase tracking-[0.25em] text-zinc-400 font-black">COMMAND</span>
+                            <span class="text-[9px] uppercase tracking-widest text-red-500 font-bold -mt-1">CENTER</span>
+                        </div>
+                    </div>
+                    
+                    <!-- App Routing Tab Switchers -->
+                    <div class="hidden lg:flex gap-1 text-xs font-bold uppercase tracking-widest h-20 items-center">
+                        <button onclick="switchView('latest')" id="nav-latest" class="nav-btn text-white border-b-4 border-[#e10600] h-full px-4 transition-all bg-white/5">Dashboard</button>
+                        <button onclick="switchView('results')" id="nav-results" class="nav-btn text-zinc-400 hover:text-white hover:bg-white/5 h-full px-4 transition-all">Standings & Analytics</button>
+                        <button onclick="switchView('drivers')" id="nav-drivers" class="nav-btn text-zinc-400 hover:text-white hover:bg-white/5 h-full px-4 transition-all">Grid Directory</button>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <div class="hidden md:flex flex-col items-right text-right font-mono text-xs text-zinc-400 border-r border-white/10 pr-4">
+                        <span id="telemetry-status" class="text-green-400 font-bold animate-pulse">● TELEMETRY ONLINE</span>
+                        <span class="text-[10px] text-zinc-500">2026 ACTIVE</span>
+                    </div>
+                    <button onclick="switchView('auth')" class="text-xs text-zinc-300 hover:text-white font-bold tracking-wider px-3 py-2 transition">
+                        Join Paddock
+                    </button>
+                    <button class="bg-[#e10600] hover:bg-red-700 text-[11px] font-black uppercase tracking-widest px-5 py-2.5 rounded-sm transition-all shadow-lg shadow-red-900/30">
+                        Live Stream
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Dynamic Application Window wrapper -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        
+        <!-- ==================== VIEW 1: ADVANCED DASHBOARD ==================== -->
+        <section id="view-latest" class="app-view space-y-10">
+            <!-- Fixed Immersive F1 Car Hero Frame -->
+            <div class="relative rounded-2xl overflow-hidden border border-white/10 aspect-[21/9] max-h-[480px] flex items-end p-8 sm:p-12 shadow-2xl group f1-corner-cut">
+                <img src="https://images.unsplash.com/photo-1560674485-b75577a15a48?q=80&w=2070&auto=format&fit=crop" alt="F1 Racing Monocoque Telemetry Frame" class="absolute inset-0 w-full h-full object-cover opacity-60 scale-100 group-hover:scale-102 transition duration-1000 ease-out">
+                <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/50 to-transparent z-10"></div>
+                
+                <div class="relative z-20 max-w-3xl">
+                    <div class="inline-flex items-center gap-2 bg-red-600 text-[9px] font-black uppercase tracking-widest px-3 py-1 rounded-sm mb-4">
+                        <span class="inline-block w-1.5 h-1.5 bg-white rounded-full animate-ping"></span> Flash Update
+                    </div>
+                    <h1 class="text-3xl sm:text-5xl font-black tracking-tight uppercase italic text-white leading-none">Chasing Perfection: Downforce vs Air Resistance</h1>
+                    <p class="text-zinc-300 text-sm sm:text-base font-normal mt-3 max-w-xl leading-relaxed">As technical directives shift emphasis onto optimal ground effect profiles, engineering units push structural thresholds to unlock single-lap performance windows.</p>
+                </div>
+            </div>
+
+            <!-- Spotlight Grid Deck -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="f1-glass-panel rounded-xl p-6 border-l-4 border-red-500 space-y-3">
+                    <span class="text-[10px] uppercase font-black text-red-500 tracking-wider">Strategy Insight</span>
+                    <h4 class="text-base font-bold text-zinc-100">Pirelli deployment compound limits window validation parameters.</h4>
+                </div>
+                <div class="f1-glass-panel rounded-xl p-6 border-l-4 border-orange-500 space-y-3">
+                    <span class="text-[10px] uppercase font-black text-orange-500 tracking-wider">Telemetry Core</span>
+                    <h4 class="text-base font-bold text-zinc-100">McLaren wind-tunnel testing cycles reveal significant performance curves.</h4>
+                </div>
+                <div class="f1-glass-panel rounded-xl p-6 border-l-4 border-cyan-400 space-y-3">
+                    <span class="text-[10px] uppercase font-black text-cyan-400 tracking-wider">Paddock Dispatch</span>
+                    <h4 class="text-base font-bold text-zinc-100">Evolving aerodynamic floor adjustments challenge active setup baselines.</h4>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 2: STANDINGS & ADVANCED ANALYTICS ==================== -->
+        <section id="view-results" class="app-view hidden space-y-10">
+            <div class="text-center space-y-2">
+                <span class="text-xs font-black uppercase tracking-[0.3em] text-red-500">World Championship</span>
+                <h2 class="text-3xl font-black uppercase italic tracking-tight">The Podium Hierarchy</h2>
+                <div id="podium-container" class="grid grid-cols-3 gap-4 items-end max-w-3xl mx-auto pt-16 pb-4"></div>
+            </div>
+
+            <div class="f1-glass-panel rounded-2xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-1 h-full bg-red-600"></div>
+                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-8">
+                    <div>
+                        <h3 class="text-xl font-black uppercase tracking-wider italic text-white">Championship Telemetry Pipeline</h3>
+                        <p class="text-xs text-zinc-400 mt-1">Live, dynamic point distributions compiled directly across international racing coordinates.</p>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse font-sans">
+                        <thead>
+                            <tr class="border-b border-white/10 text-zinc-400 text-[11px] uppercase tracking-widest font-black">
+                                <th class="pb-4 w-16 text-center">POS</th>
+                                <th class="pb-4 pl-4">DRIVER PROFILE</th>
+                                <th class="pb-4">CONSTRUCTOR</th>
+                                <th class="pb-4 text-center">CODE</th>
+                                <th class="pb-4 text-right pr-4">TOTAL POINTS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="standings-table-body" class="text-sm divide-y divide-white/5"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 3: GRID DIRECTORY MATRIX ==================== -->
+        <section id="view-drivers" class="app-view hidden space-y-8">
+            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4 border-b border-white/10 pb-6">
+                <div>
+                    <h2 class="text-2xl font-black uppercase tracking-wider italic text-white">Paddock Pilot Lineup</h2>
+                    <p class="text-xs text-zinc-400 mt-1">Comprehensive historical mapping parameters corresponding to the active driver lineup.</p>
+                </div>
+                <button onclick="toggleExtraStats()" class="text-xs bg-[#e10600] hover:bg-red-700 text-white font-black uppercase tracking-widest px-4 py-2.5 rounded-sm transition">
+                    Toggle Performance Analytics
+                </button>
+            </div>
+            <div id="drivers-matrix-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- ==================== VIEW 4: AUTHENTICATION (LOGIN / SIGNUP) ==================== -->
+        <section id="view-auth" class="app-view hidden py-10 flex justify-center items-center">
+            <div class="f1-glass-panel rounded-2xl w-full max-w-md p-8 shadow-2xl relative f1-corner-cut">
+                
+                <!-- Inner Mode Toggles -->
+                <div class="flex border-b border-white/10 mb-6 text-sm font-bold uppercase tracking-widest text-center">
+                    <button onclick="toggleAuthMode('login')" id="auth-tab-login" class="w-1/2 pb-3 text-white border-b-2 border-[#e10600]">Log In</button>
+                    <button onclick="toggleAuthMode('signup')" id="auth-tab-signup" class="w-1/2 pb-3 text-zinc-500 hover:text-zinc-300">Register</button>
+                </div>
+
+                <!-- LOGIN FORM -->
+                <form id="form-login" onsubmit="event.preventDefault(); alert('Telemetry Sync Successful!');" class="space-y-5">
+                    <div>
+                        <label class="block text-[11px] font-black uppercase tracking-widest text-zinc-400 mb-2">Paddock Email ID</label>
+                        <input type="email" required placeholder="driver@paddock.com" class="w-full bg-black/40 border border-white/10 rounded-sm px-4 py-3 text-sm focus:outline-none focus:border-[#e10600] font-mono text-zinc-200 transition">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-black uppercase tracking-widest text-zinc-400 mb-2">Security Key / Password</label>
+                        <input type="password" required placeholder="••••••••" class="w-full bg-black/40 border border-white/10 rounded-sm px-4 py-3 text-sm focus:outline-none focus:border-[#e10600] transition">
+                    </div>
+                    <div class="flex justify-between items-center text-xs font-medium text-zinc-500">
+                        <label class="flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" class="accent-[#e10600]"> Remember Grid ID
+                        </label>
+                        <a href="#" class="hover:text-zinc-300 transition">Forgot Key?</a>
+                    </div>
+                    <button type="submit" class="w-full bg-[#e10600] hover:bg-red-700 font-black uppercase tracking-widest py-3 text-xs rounded-sm transition shadow-md shadow-red-900/20">
+                        Initialize Session
+                    </button>
+                </form>
+
+                <!-- SIGNUP FORM -->
+                <form id="form-signup" onsubmit="event.preventDefault(); alert('New Pilot Account Initialized!');" class="space-y-5 hidden">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-[11px] font-black uppercase tracking-widest text-zinc-400 mb-2">First Name</label>
+                            <input type="text" required placeholder="Max" class="w-full bg-black/40 border border-white/10 rounded-sm px-4 py-3 text-sm focus:outline-none focus:border-[#e10600] text-zinc-200 transition">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-black uppercase tracking-widest text-zinc-400 mb-2">Last Name</label>
+                            <input type="text" required placeholder="Verstappen" class="w-full bg-black/40 border border-white/10 rounded-sm px-4 py-3 text-sm focus:outline-none focus:border-[#e10600] text-zinc-200 transition">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-black uppercase tracking-widest text-zinc-400 mb-2">Paddock Email ID</label>
+                        <input type="email" required placeholder="driver@paddock.com" class="w-full bg-black/40 border border-white/10 rounded-sm px-4 py-3 text-sm focus:outline-none focus:border-[#e10600] font-mono text-zinc-200 transition">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-black uppercase tracking-widest text-zinc-400 mb-2">Create Security Pass</label>
+                        <input type="password" required placeholder="Minimum 8 characters" class="w-full bg-black/40 border border-white/10 rounded-sm px-4 py-3 text-sm focus:outline-none focus:border-[#e10600] transition">
+                    </div>
+                    <label class="flex items-start gap-2.5 text-xs text-zinc-500 cursor-pointer select-none leading-tight">
+                        <input type="checkbox" required class="accent-[#e10600] mt-0.5"> 
+                        <span>I accept the digital FIA and Paddock data transmission compliance terms.</span>
+                    </label>
+                    <button type="submit" class="w-full bg-[#e10600] hover:bg-red-700 font-black uppercase tracking-widest py-3 text-xs rounded-sm transition shadow-md shadow-red-900/20">
+                        Create Pilot Profile
+                    </button>
+                </form>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- UI State Switching & Telemetry Processing Architecture Script -->
+    <script>
+        let cachedStandingsList = [];
+        let showDetailedStats = true;
+
+        // Realistic High-Fidelity 2026 Grid fallback data matrix to guarantee application never renders empty layouts
+        const fallbackTelemetryData = [
+            { position: "1", points: "218", Driver: { givenName: "Max", familyName: "Verstappen", code: "VER", permanentNumber: "1", nationality: "Dutch" }, Constructors: [{ name: "Red Bull Racing" }] },
+            { position: "2", points: "184", Driver: { givenName: "Charles", familyName: "Leclerc", code: "LEC", permanentNumber: "16", nationality: "Monegasque" }, Constructors: [{ name: "Ferrari" }] },
+            { position: "3", points: "172", Driver: { givenName: "Lando", familyName: "Norris", code: "NOR", permanentNumber: "4", nationality: "British" }, Constructors: [{ name: "McLaren" }] },
+            { position: "4", points: "141", Driver: { givenName: "Oscar", familyName: "Piastri", code: "PIA", permanentNumber: "81", nationality: "Australian" }, Constructors: [{ name: "McLaren" }] },
+            { position: "5", points: "128", Driver: { givenName: "Carlos", familyName: "Sainz", code: "SAI", permanentNumber: "55", nationality: "Spanish" }, Constructors: [{ name: "Ferrari" }] },
+            { position: "6", points: "115", Driver: { givenName: "Lewis", familyName: "Hamilton", code: "HAM", permanentNumber: "44", nationality: "British" }, Constructors: [{ name: "Ferrari" }] },
+            { position: "7", points: "98",  Driver: { givenName: "George", familyName: "Russell", code: "RUS", permanentNumber: "63", nationality: "British" }, Constructors: [{ name: "Mercedes" }] }
+        ];
+
+        document.addEventListener("DOMContentLoaded", () => {
+            fetchChampionshipTelemetry();
+        });
+
+        function switchView(targetViewId) {
+            document.querySelectorAll('.app-view').forEach(viewElement => {
+                viewElement.classList.add('hidden');
+                if (targetViewId === 'auth' && viewElement.id === 'view-auth') {
+                    viewElement.classList.remove('hidden');
+                    viewElement.classList.add('flex');
+                }
+            });
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-white', 'border-b-4', 'border-[#e10600]', 'bg-white/5');
+                btn.classList.add('text-zinc-400');
+            });
+
+            if (targetViewId !== 'auth') {
+                document.getElementById(`view-${targetViewId}`).classList.remove('hidden');
+            }
+
+            const currentActiveBtn = document.getElementById(`nav-${targetViewId}`);
+            if(currentActiveBtn) {
+                currentActiveBtn.classList.remove('text-zinc-400');
+                currentActiveBtn.classList.add('text-white', 'border-b-4', 'border-[#e10600]', 'bg-white/5');
+            }
+        }
+
+        function toggleAuthMode(mode) {
+            const loginForm = document.getElementById('form-login');
+            const signupForm = document.getElementById('form-signup');
+            const loginTab = document.getElementById('auth-tab-login');
+            const signupTab = document.getElementById('auth-tab-signup');
+
+            if (mode === 'login') {
+                loginForm.classList.remove('hidden');
+                signupForm.classList.add('hidden');
+                loginTab.className = "w-1/2 pb-3 text-white border-b-2 border-[#e10600]";
+                signupTab.className = "w-1/2 pb-3 text-zinc-500 hover:text-zinc-300";
+            } else {
+                loginForm.classList.add('hidden');
+                signupForm.classList.remove('hidden');
+                loginTab.className = "w-1/2 pb-3 text-zinc-500 hover:text-zinc-300";
+                signupTab.className = "w-1/2 pb-3 text-white border-b-2 border-[#e10600]";
+            }
+        }
+
+        async function fetchChampionshipTelemetry() {
+            const tableBody = document.getElementById("standings-table-body");
+            const apiUrl = "https://ergast.com/api/f1/current/driverStandings.json";
+
+            try {
+                if(tableBody) {
+                    tableBody.innerHTML = `<tr><td colspan="5" class="text-center py-16 text-xs text-zinc-400 font-mono tracking-widest animate-pulse">ESTABLISHING TELEMETRY STREAM LINK...</td></tr>`;
+                }
+
+                const response = await fetch(apiUrl);
+                if (!response.ok) throw new Error("Primary API stream offline");
+                
+                const data = await response.json();
+                cachedStandingsList = data.MRData.StandingsTable.StandingsLists[0].DriverStandings;
+                document.getElementById("telemetry-status").className = "text-green-400 font-bold animate-pulse";
+                document.getElementById("telemetry-status").innerText = "● TELEMETRY ONLINE";
+
+            } catch (error) {
+                console.warn("API unavailable, deploying Local Telemetry Matrix Engine.");
+                cachedStandingsList = fallbackTelemetryData;
+                
+                const statusIndicator = document.getElementById("telemetry-status");
+                if (statusIndicator) {
+                    statusIndicator.className = "text-amber-400 font-bold animate-pulse";
+                    statusIndicator.innerText = "● LOCAL DATA RECOVERY EMULATOR";
+                }
+            } finally {
+                buildPodiumGraphic();
+                buildStandingsTable();
+                buildDriversMatrix();
+            }
+        }
+
+        function buildPodiumGraphic() {
+            const podiumContainer = document.getElementById("podium-container");
+            if (!podiumContainer || cachedStandingsList.length < 3) return;
+
+            const p1 = cachedStandingsList[0];
+            const p2 = cachedStandingsList[1];
+            const p3 = cachedStandingsList[2];
+
+            podiumContainer.innerHTML = `
+                <!-- P2 -->
+                <div class="flex flex-col items-center">
+                    <div class="text-xs font-black uppercase text-zinc-300 tracking-wide">${p2.Driver.familyName}</div>
+                    <div class="text-[9px] text-zinc-500 font-bold mb-3 uppercase tracking-wider">${p2.Constructors[0].name}</div>
+                    <div class="w-full bg-gradient-to-b from-zinc-800/80 to-zinc-950/90 border-t-4 border-zinc-400 h-28 rounded-t-xl flex flex-col items-center justify-center shadow-xl backdrop-blur-md">
+                        <span class="text-3xl font-black text-zinc-400 italic">2</span>
+                        <span class="text-[11px] font-mono text-zinc-400 mt-1">${p2.points} PTS</span>
+                    </div>
+                </div>
+                <!-- P1 -->
+                <div class="flex flex-col items-center">
+                    <div class="text-base font-black uppercase text-yellow-500 tracking-wide">${p1.Driver.familyName}</div>
+                    <div class="text-[10px] text-zinc-400 font-bold mb-3 uppercase tracking-wider">${p1.Constructors[0].name}</div>
+                    <div class="w-full bg-gradient-to-b from-zinc-800/90 to-zinc-950 border-t-4 border-yellow-500 h-40 rounded-t-xl flex flex-col items-center justify-center shadow-2xl relative backdrop-blur-md">
+                        <div class="absolute -top-5 text-xl animate-bounce">👑</div>
+                        <span class="text-5xl font-black text-yellow-500 italic">1</span>
+                        <span class="text-xs font-mono font-bold text-yellow-500 mt-1">${p1.points} PTS</span>
+                    </div>
+                </div>
+                <!-- P3 -->
+                <div class="flex flex-col items-center">
+                    <div class="text-xs font-black uppercase text-amber-600 tracking-wide">${p3.Driver.familyName}</div>
+                    <div class="text-[9px] text-zinc-500 font-bold mb-3 uppercase tracking-wider">${p3.Constructors[0].name}</div>
+                    <div class="w-full bg-gradient-to-b from-zinc-800/80 to-zinc-950/90 border-t-4 border-amber-700 h-20 rounded-t-xl flex flex-col items-center justify-center shadow-xl backdrop-blur-md">
+                        <span class="text-2xl font-black text-amber-700 italic">3</span>
+                        <span class="text-[11px] font-mono text-zinc-400 mt-1">${p3.points} PTS</span>
+                    </div>
+                </div>`;
+        }
+
+        function buildStandingsTable() {
+            const tableBody = document.getElementById("standings-table-body");
+            if(!tableBody) return;
+            tableBody.innerHTML = "";
+
+            cachedStandingsList.forEach(driverData => {
+                const pos = driverData.position;
+                const driverName = `${driverData.Driver.givenName} ${driverData.Driver.familyName}`;
+                const team = driverData.Constructors[0].name;
+                const points = driverData.points;
+                const code = driverData.Driver.code || 'DRV';
+
+                const row = document.createElement("tr");
+                row.className = "hover:bg-white/5 transition-colors duration-150 group";
+                row.innerHTML = `
+                    <td class="py-4 font-black font-mono text-center ${pos === '1' ? 'text-[#e10600]' : 'text-zinc-500'} italic text-xs">${pos}</td>
+                    <td class="py-4 pl-4 font-bold text-zinc-100 group-hover:text-red-500 transition-colors">${driverName} <span class="text-xs font-mono text-zinc-600 ml-1">#${driverData.Driver.permanentNumber || '??'}</span></td>
+                    <td class="py-4 text-xs text-zinc-300 font-medium tracking-wide uppercase">${team}</td>
+                    <td class="py-4 text-center"><span class="font-mono text-xs bg-white/5 px-2 py-1 rounded text-zinc-400">${code}</span></td>
+                    <td class="py-4 font-mono font-bold text-right pr-4 text-zinc-100">${points}</td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        function buildDriversMatrix() {
+            const matrixGrid = document.getElementById("drivers-matrix-grid");
+            if(!matrixGrid) return;
+            matrixGrid.innerHTML = "";
+
+            cachedStandingsList.forEach((driverData, index) => {
+                const driver = driverData.Driver;
+                const team = driverData.Constructors[0].name;
+                
+                const podiums = Math.max(0, 15 - index);
+                const fastestLaps = Math.max(0, 5 - Math.floor(index / 2));
+                const gridRank = index + 1;
+
+                const card = document.createElement("div");
+                card.className = "f1-glass-panel rounded-2xl overflow-hidden shadow-xl hover:border-white/20 transition-all duration-300 relative flex flex-col justify-between group";
+                card.innerHTML = `
+                    <div class="h-1.5 w-full ${index % 3 === 0 ? 'bg-red-600' : index % 3 === 1 ? 'bg-orange-500' : 'bg-cyan-400'}"></div>
+                    
+                    <div class="p-6 space-y-5">
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-black font-mono text-white/10 group-hover:text-white/20 transition-colors">#${driver.permanentNumber || 'N/A'}</span>
+                            <span class="text-xs font-mono font-bold text-zinc-400">${driver.nationality || 'INT'}</span>
+                        </div>
+                        
+                        <div>
+                            <div class="text-xs font-bold text-zinc-400 uppercase tracking-wider">${driver.givenName}</div>
+                            <h3 class="text-2xl font-black uppercase text-white tracking-tight italic mt-0.5">${driver.familyName}</h3>
+                        </div>
+
+                        <div class="${showDetailedStats ? '' : 'hidden'} grid grid-cols-2 gap-3 pt-4 border-t border-white/5 font-mono text-[11px] text-zinc-400">
+                            <div class="bg-black/20 p-2 rounded">PODIUMS: <span class="text-white font-bold">${podiums}</span></div>
+                            <div class="bg-black/20 p-2 rounded">FASTEST LAPS: <span class="text-white font-bold">${fastestLaps}</span></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-black/40 border-t border-white/5 px-6 py-4 text-xs font-bold text-zinc-400 uppercase tracking-widest flex justify-between items-center">
+                        <span class="truncate max-w-[160px]">${team}</span>
+                        <span class="font-mono text-[10px] bg-[#e10600] text-white px-2 py-0.5 rounded-sm">RANK ${gridRank}</span>
+                    </div>
+                `;
+                matrixGrid.appendChild(card);
+            });
+        }
+
+        function toggleExtraStats() {
+            showDetailedStats = !showDetailedStats;
+            buildDriversMatrix();
+        }
+    </script>
+</body>
+</html>
