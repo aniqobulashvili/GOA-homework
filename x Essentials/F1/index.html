@@ -3,462 +3,1033 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>F1 Paddock Telemetry & Race Hub</title>
-    <link rel="icon" type="image/png" href="f1-logo.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,400;0,600;0,700;0,900;1,700;1,900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    
+    <title>F1 Central — Formula 1 News, Results & Analysis</title>
     <style>
         :root {
-            --f1-red: #e10600;
-            --f1-black: #15151e;
-            --f1-dark-zinc: #08080a;
+            --bg-darker: #0c0c12;
+            --bg-dark: #15151e;
+            --bg-card: #1f1f2e;
+            --primary-red: #e10600;
+            --text-white: #ffffff;
+            --text-gray: #a1a1b2;
+            --text-dark-gray: #626273;
+            --border-color: #2b2b3d;
+            --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
         body {
-            font-family: 'Titillium Web', sans-serif;
-            background-color: var(--f1-dark-zinc);
+            background-color: var(--bg-darker);
+            color: var(--text-white);
+            font-family: var(--font-main);
+            font-size: 14px;
+            line-height: 1.5;
         }
 
-        /* Fixed F1 track environment background overlay */
-        .f1-epic-bg {
-            background: 
-                linear-gradient(to bottom, rgba(8, 8, 10, 0.88) 0%, rgba(15, 15, 22, 0.97) 100%),
-                url('https://wallpaperaccess.com/full/563859.jpg') no-repeat center center fixed;
-            background-size: cover;
+        a {
+            color: inherit;
+            text-decoration: none;
         }
 
-        /* Glassmorphism panel styling */
-        .f1-glass-panel {
-            background: rgba(21, 21, 30, 0.55);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.06);
+        ul {
+            list-style: none;
         }
 
-        /* Authentic F1 asymmetrical accent border cuts */
-        .f1-corner-cut {
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .top-bar {
+            background-color: #050508;
+            font-size: 11px;
+            color: var(--text-gray);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 32px;
+        }
+        .top-links a {
+            margin-left: 15px;
+        }
+        .top-links a:hover {
+            color: var(--text-white);
+        }
+
+        .main-nav {
+            background-color: var(--bg-dark);
+            border-bottom: 3px solid var(--primary-red);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .main-nav .container {
+            display: flex;
+            align-items: center;
+            height: 64px;
+            justify-content: space-between;
+        }
+        .nav-brand {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+        .nav-brand span {
+            color: var(--primary-red);
+            font-weight: 300;
+        }
+        .nav-menu {
+            display: flex;
+            height: 100%;
+            align-items: center;
+        }
+        .nav-item {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            font-weight: 600;
+            font-size: 13px;
             position: relative;
         }
-        .f1-corner-cut::before {
+        .nav-item.active {
+            color: var(--primary-red);
+        }
+        .nav-item.active::after {
             content: '';
             position: absolute;
-            top: 0;
-            right: 0;
-            width: 16px;
-            height: 16px;
-            background: var(--f1-red);
-            clip-path: polygon(100% 0, 0 0, 100% 100%);
+            bottom: 0;
+            left: 16px;
+            right: 16px;
+            height: 4px;
+            background-color: var(--primary-red);
+        }
+        .nav-item .live-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: var(--primary-red);
+            border-radius: 50%;
+            margin-right: 6px;
+        }
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .search-box {
+            position: relative;
+        }
+        .search-box input {
+            background-color: #252538;
+            border: none;
+            color: var(--text-white);
+            padding: 8px 12px 8px 32px;
+            border-radius: 4px;
+            font-size: 13px;
+            width: 200px;
+        }
+        .search-box::before {
+            content: "🔍";
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 11px;
+            opacity: 0.6;
+        }
+        .btn-subscribe {
+            background-color: var(--primary-red);
+            color: var(--text-white);
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 13px;
+            border: none;
+            cursor: pointer;
         }
 
-        /* Custom UI Scrollbar styling */
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: rgba(8, 8, 10, 0.5); }
-        ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 3px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--f1-red); }
+        .ticker-bar {
+            background-color: #000;
+            font-size: 12px;
+            font-weight: bold;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .ticker-label {
+            background-color: var(--primary-red);
+            padding: 0 16px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 11px;
+        }
+        .ticker-content {
+            padding: 0 16px;
+            color: var(--text-gray);
+            white-space: nowrap;
+        }
+        .ticker-content span {
+            color: var(--text-white);
+            margin-right: 20px;
+        }
+
+        .hero-section {
+            margin-top: 24px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+        .hero-main {
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.9)), url('https://livesport-ott-images.ssl.cdn.cra.cz/r1200xfq60/fc3a9ea3-2a29-46c3-b92f-21d145d62d91.jpeg') center/cover no-repeat;
+            border-radius: 8px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            min-height: 440px;
+            position: relative;
+        }
+        .badge-group {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        .badge {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 2px 6px;
+            border-radius: 2px;
+            background-color: rgba(255,255,255,0.2);
+        }
+        .badge.red { background-color: var(--primary-red); }
+        .hero-main h1 {
+            font-size: 28px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+        .meta-info {
+            font-size: 12px;
+            color: var(--text-gray);
+        }
+
+        .hero-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            background-color: var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .sidebar-item {
+            background-color: var(--bg-card);
+            padding: 16px;
+            display: flex;
+            gap: 16px;
+            flex: 1;
+            align-items: center;
+            transition: background 0.2s;
+        }
+        .sidebar-item:hover {
+            background-color: #262638;
+        }
+        .sidebar-icon-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .sidebar-text .label {
+            font-size: 10px;
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+        .sidebar-text .label.exclusive { color: #b08bf8; }
+        .sidebar-text .label.technical { color: #5cb2ff; }
+        .sidebar-text .label.interview { color: #4ade80; }
+        .sidebar-text .label.preview { color: #fbbf24; }
+
+        .sidebar-text h3 {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+
+        .stats-bar {
+            background-color: var(--bg-dark);
+            border-radius: 8px;
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            padding: 16px 0;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+        .stat-item {
+            border-right: 1px solid var(--border-color);
+        }
+        .stat-item:last-child { border-right: none; }
+        .stat-val {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary-red);
+        }
+        .stat-lbl {
+            font-size: 11px;
+            color: var(--text-gray);
+            margin-top: 2px;
+        }
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+            margin-top: 24px;
+            margin-bottom: 60px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            border-left: 4px solid var(--primary-red);
+            padding-left: 10px;
+        }
+        .section-header h2 {
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .section-header .see-all {
+            font-size: 12px;
+            color: var(--primary-red);
+            font-weight: 600;
+        }
+
+        .driver-cards-row {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+        .driver-mini-card {
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+            position: relative;
+        }
+        .driver-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: #333;
+            margin: 0 auto 12px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: #fff;
+            font-size: 16px;
+        }
+        .driver-mini-card h4 { font-size: 14px; font-weight: 700; }
+        .driver-mini-card p { font-size: 11px; color: var(--text-gray); margin-top: 2px; }
+        .team-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 4px;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 34px;
+        }
+        .news-card {
+            background-color: var(--bg-dark);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+        .news-card-thumb {
+            height: 140px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .news-card-body { padding: 16px; }
+        .news-card-body .tag {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--primary-red);
+            margin-bottom: 6px;
+        }
+        .news-card-body h3 { font-size: 14px; font-weight: 700; line-height: 1.4; margin-bottom: 8px;}
+
+        .data-table-container {
+            background-color: var(--bg-dark);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 13px;
+        }
+        .data-table th {
+            background-color: #1a1a26;
+            color: var(--text-gray);
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: 700;
+            padding: 10px 16px;
+        }
+        .data-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .data-table tr:last-child td { border-bottom: none; }
+        .pos-badge {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: #2b2b3d;
+            text-align: center;
+            line-height: 24px;
+            font-weight: 700;
+            font-size: 12px;
+        }
+        .pos-badge.p1 { background-color: var(--primary-red); }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+        .video-card {
+            background-color: var(--bg-dark);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+        .video-thumb {
+            height: 110px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .play-btn {
+            width: 36px;
+            height: 36px;
+            background-color: var(--primary-red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #fff;
+        }
+        .video-body { padding: 12px; }
+        .video-body .tag { font-size: 10px; font-weight: 800; color: var(--text-gray); text-transform: uppercase; margin-bottom: 4px; }
+        .video-body h4 { font-size: 12px; font-weight: 600; line-height: 1.3; }
+
+        .sidebar-right {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .ad-box {
+            background-color: #1a1508;
+            border: 1px solid #3a2f14;
+            border-radius: 8px;
+            padding: 24px;
+            text-align: center;
+        }
+        .ad-box .sponsor-lbl { font-size: 9px; color: #a1833d; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px; }
+        .ad-box h3 { font-size: 16px; color: #d4af37; font-weight: 800; margin-bottom: 8px; }
+        .ad-box p { font-size: 12px; color: #a19578; margin-bottom: 16px; }
+        .btn-ad {
+            background-color: var(--primary-red);
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 700;
+            display: inline-block;
+            font-size: 12px;
+        }
+
+        .widget-box {
+            background-color: var(--bg-dark);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            padding: 16px;
+        }
+        .widget-title {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .schedule-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            background-color: var(--border-color);
+        }
+        .schedule-row {
+            background-color: var(--bg-dark);
+            padding: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+        }
+        .schedule-row.next-race {
+            background-color: #1e1e2f;
+            padding: 10px 8px;
+            border-radius: 4px;
+        }
+        .race-date { color: var(--text-gray); width: 50px; }
+        .race-info h5 { font-weight: 700; font-size: 13px; }
+        .race-info p { font-size: 11px; color: var(--text-gray); }
+        .badge-next {
+            background-color: var(--primary-red);
+            font-size: 9px;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 2px;
+        }
+
+        .mini-list-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 13px;
+        }
+        .mini-list-row:last-child { border-bottom: none; }
+        .mini-list-left { display: flex; gap: 10px; align-items: center; }
+
+        .poll-option {
+            margin-bottom: 12px;
+        }
+        .poll-lbl-row { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+        .poll-bar-bg { background-color: #2b2b3d; height: 6px; border-radius: 3px; overflow: hidden; }
+        .poll-bar-fill { background-color: #3b82f6; height: 100%; border-radius: 3px; }
+
+        footer {
+            background-color: #09090d;
+            border-top: 4px solid var(--bg-dark);
+            padding: 48px 0 24px 0;
+            font-size: 13px;
+            color: var(--text-gray);
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr repeat(3, 1fr);
+            gap: 32px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 32px;
+            margin-bottom: 24px;
+        }
+        .footer-brand h2 { color: #fff; font-size: 22px; margin-bottom: 12px; }
+        .footer-col h4 { color: #fff; text-transform: uppercase; font-size: 11px; letter-spacing: 1px; margin-bottom: 16px; }
+        .footer-col ul { display: flex; flex-direction: column; gap: 8px; }
+        .footer-col a:hover { color: #fff; }
+        
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+        }
+        .social-icons span {
+            font-size: 14px;
+            margin-left: 14px;
+            cursor: pointer;
+        }
+        .social-icons span:hover { color: #fff; }
+
     </style>
 </head>
-<body class="text-white min-h-screen f1-epic-bg selection:bg-red-600 selection:text-white">
+<body>
 
-    <!-- Global Glassmorphic Top Navigation -->
-    <nav class="border-b border-white/5 bg-zinc-950/60 backdrop-blur-xl sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                
-                <div class="flex items-center gap-10">
-                    <!-- F1 Main Logo Accent -->
-                    <div class="flex items-center gap-3 cursor-pointer group" onclick="switchView('latest')">
-                        <span class="text-4xl font-black tracking-tighter text-[#e10600] italic transition-transform group-hover:scale-105">F1</span>
-                        <div class="border-l border-white/10 pl-3 h-8 flex flex-col justify-center">
-                            <span class="text-[10px] uppercase tracking-[0.25em] text-zinc-400 font-black">COMMAND</span>
-                            <span class="text-[9px] uppercase tracking-widest text-red-500 font-bold -mt-1">CENTER</span>
-                        </div>
-                    </div>
-                    
-                    <!-- App Routing Tab Switchers -->
-                    <div class="hidden lg:flex gap-1 text-xs font-bold uppercase tracking-widest h-20 items-center">
-                        <button onclick="switchView('latest')" id="nav-latest" class="nav-btn text-white border-b-4 border-[#e10600] h-full px-4 transition-all bg-white/5">Dashboard</button>
-                        <button onclick="switchView('results')" id="nav-results" class="nav-btn text-zinc-400 hover:text-white hover:bg-white/5 h-full px-4 transition-all">Standings & Analytics</button>
-                        <button onclick="switchView('drivers')" id="nav-drivers" class="nav-btn text-zinc-400 hover:text-white hover:bg-white/5 h-full px-4 transition-all">Grid Directory</button>
-                    </div>
-                </div>
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-date">Sun 28 Jun 2026 — 2026 Season Live</div>
+            <div class="top-links">
+                <a href="#">Register</a>
+                <a href="#">Sign In</a>
+                <a href="#">Newsletter</a>
+                <a href="#">F1 App</a>
+            </div>
+        </div>
+    </div>
 
-                <div class="flex items-center gap-4">
-                    <div class="hidden md:flex flex-col items-right text-right font-mono text-xs text-zinc-400 border-r border-white/10 pr-4">
-                        <span id="telemetry-status" class="text-green-400 font-bold animate-pulse">● TELEMETRY ONLINE</span>
-                        <span class="text-[10px] text-zinc-500">2026 ACTIVE</span>
-                    </div>
-                    <button onclick="switchView('auth')" class="text-xs text-zinc-300 hover:text-white font-bold tracking-wider px-3 py-2 transition">
-                        Join Paddock
-                    </button>
-                    <button class="bg-[#e10600] hover:bg-red-700 text-[11px] font-black uppercase tracking-widest px-5 py-2.5 rounded-sm transition-all shadow-lg shadow-red-900/30">
-                        Live Stream
-                    </button>
+    <nav class="main-nav">
+        <div class="container">
+            <div style="display: flex; align-items: center; gap: 40px; height: 100%;">
+                <div class="nav-brand">F1<span>Central</span></div>
+                <div class="nav-menu">
+                    <a href="#" class="nav-item active">Home</a>
+                    <a href="#" class="nav-item">News</a>
+                    <a href="#" class="nav-item">Races</a>
+                    <a href="#" class="nav-item">Drivers</a>
+                    <a href="#" class="nav-item">Teams</a>
+                    <a href="#" class="nav-item">Results</a>
+                    <a href="#" class="nav-item">Standings</a>
+                    <a href="#" class="nav-item"><span class="live-dot"></span>Live</a>
                 </div>
+            </div>
+            <div class="nav-actions">
+                <div class="search-box">
+                    <input type="text" placeholder="Search F1 Central...">
+                </div>
+                <button class="btn-subscribe">Subscribe</button>
             </div>
         </div>
     </nav>
 
-    <!-- Main Dynamic Application Window wrapper -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="ticker-bar">
+        <div class="ticker-label">Breaking</div>
+        <div class="ticker-content">
+            <span>• Verstappen fastest in final practice — looking strong for Hungary</span>
+            <span>• Aston Martin announces new technical director from October</span>
+            <span>• Renault engine partnership extended to 2030</span>
+        </div>
+    </div>
+
+    <div class="container">
         
-        <!-- ==================== VIEW 1: ADVANCED DASHBOARD ==================== -->
-        <section id="view-latest" class="app-view space-y-10">
-            <!-- Fixed Immersive F1 Car Hero Frame -->
-            <div class="relative rounded-2xl overflow-hidden border border-white/10 aspect-[21/9] max-h-[480px] flex items-end p-8 sm:p-12 shadow-2xl group f1-corner-cut">
-                <img src="https://images.unsplash.com/photo-1560674485-b75577a15a48?q=80&w=2070&auto=format&fit=crop" alt="F1 Racing Monocoque Telemetry Frame" class="absolute inset-0 w-full h-full object-cover opacity-60 scale-100 group-hover:scale-102 transition duration-1000 ease-out">
-                <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/50 to-transparent z-10"></div>
-                
-                <div class="relative z-20 max-w-3xl">
-                    <div class="inline-flex items-center gap-2 bg-red-600 text-[9px] font-black uppercase tracking-widest px-3 py-1 rounded-sm mb-4">
-                        <span class="inline-block w-1.5 h-1.5 bg-white rounded-full animate-ping"></span> Flash Update
-                    </div>
-                    <h1 class="text-3xl sm:text-5xl font-black tracking-tight uppercase italic text-white leading-none">Chasing Perfection: Downforce vs Air Resistance</h1>
-                    <p class="text-zinc-300 text-sm sm:text-base font-normal mt-3 max-w-xl leading-relaxed">As technical directives shift emphasis onto optimal ground effect profiles, engineering units push structural thresholds to unlock single-lap performance windows.</p>
+        <section class="hero-section">
+            <div class="hero-main">
+                <div class="badge-group">
+                    <div class="badge red">Race Report</div>
+                    <div class="badge">British GP</div>
+                    <div class="badge">Silverstone</div>
                 </div>
+                <h1>Verstappen dominates Silverstone in controlled masterclass as Ferrari strategy backfires spectacularly</h1>
+                <div class="meta-info">By Tom Clarkson • 45 mins ago • 4 min read</div>
             </div>
 
-            <!-- Spotlight Grid Deck -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="f1-glass-panel rounded-xl p-6 border-l-4 border-red-500 space-y-3">
-                    <span class="text-[10px] uppercase font-black text-red-500 tracking-wider">Strategy Insight</span>
-                    <h4 class="text-base font-bold text-zinc-100">Pirelli deployment compound limits window validation parameters.</h4>
+            <div class="hero-sidebar">
+                <div class="sidebar-item">
+                    <div class="sidebar-icon-box" style="background-image: url('https://tse3.mm.bing.net/th/id/OIP.5HqKciAvwaOvnNJeEsw3AwHaE4?r=0&rs=1&pid=ImgDetMain&o=7&rm=3')"></div>
+                    <div class="sidebar-text">
+                        <div class="label exclusive">Exclusive</div>
+                        <h3>Norris: "We had the pace — not the strategy call"</h3>
+                        <div class="meta-info">1 hr ago</div>
+                    </div>
                 </div>
-                <div class="f1-glass-panel rounded-xl p-6 border-l-4 border-orange-500 space-y-3">
-                    <span class="text-[10px] uppercase font-black text-orange-500 tracking-wider">Telemetry Core</span>
-                    <h4 class="text-base font-bold text-zinc-100">McLaren wind-tunnel testing cycles reveal significant performance curves.</h4>
+                <div class="sidebar-item">
+                    <div class="sidebar-icon-box" style="background-image: url('https://pbs.twimg.com/media/GGNm3MdW8AA5RD1?format=jpg&name=4096x4096')"></div>
+                    <div class="sidebar-text">
+                        <div class="label technical">Technical</div>
+                        <h3>Ferrari's radical new floor concept explained by engineers</h3>
+                        <div class="meta-info">2 hrs ago</div>
+                    </div>
                 </div>
-                <div class="f1-glass-panel rounded-xl p-6 border-l-4 border-cyan-400 space-y-3">
-                    <span class="text-[10px] uppercase font-black text-cyan-400 tracking-wider">Paddock Dispatch</span>
-                    <h4 class="text-base font-bold text-zinc-100">Evolving aerodynamic floor adjustments challenge active setup baselines.</h4>
+                <div class="sidebar-item">
+                    <div class="sidebar-icon-box" style="background-image: url('https://wallpapers.com/images/hd/hamilton-f1-xv6hkwf6w06pt9iv.jpg')"></div>
+                    <div class="sidebar-text">
+                        <div class="label interview">Interview</div>
+                        <h3>Hamilton: "Winning with Ferrari would be the greatest achievement"</h3>
+                        <div class="meta-info">3 hrs ago</div>
+                    </div>
+                </div>
+                <div class="sidebar-item">
+                    <div class="sidebar-icon-box" style="background-image: url('https://static.independent.co.uk/2025/08/01/18/F1_GP_HUNGR%C3%8DA_82589.jpg?quality=75&width=640&auto=webp')"></div>
+                    <div class="sidebar-text">
+                        <div class="label preview">Preview</div>
+                        <h3>Hungarian GP: 5 things to watch at the Hungaroring</h3>
+                        <div class="meta-info">5 hrs ago</div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== VIEW 2: STANDINGS & ADVANCED ANALYTICS ==================== -->
-        <section id="view-results" class="app-view hidden space-y-10">
-            <div class="text-center space-y-2">
-                <span class="text-xs font-black uppercase tracking-[0.3em] text-red-500">World Championship</span>
-                <h2 class="text-3xl font-black uppercase italic tracking-tight">The Podium Hierarchy</h2>
-                <div id="podium-container" class="grid grid-cols-3 gap-4 items-end max-w-3xl mx-auto pt-16 pb-4"></div>
-            </div>
+        <div class="stats-bar">
+            <div class="stat-item"><div class="stat-val">11</div><div class="stat-lbl">Races completed</div></div>
+            <div class="stat-item"><div class="stat-val">8</div><div class="stat-lbl">Different race winners</div></div>
+            <div class="stat-item"><div class="stat-val">213</div><div class="stat-lbl">Verstappen pts</div></div>
+            <div class="stat-item"><div class="stat-val">14</div><div class="stat-lbl">Gap to P2 (pts)</div></div>
+        </div>
 
-            <div class="f1-glass-panel rounded-2xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
-                <div class="absolute top-0 left-0 w-1 h-full bg-red-600"></div>
-                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-8">
-                    <div>
-                        <h3 class="text-xl font-black uppercase tracking-wider italic text-white">Championship Telemetry Pipeline</h3>
-                        <p class="text-xs text-zinc-400 mt-1">Live, dynamic point distributions compiled directly across international racing coordinates.</p>
+        <div class="main-layout">
+            
+            <div class="left-content">
+                
+                <div class="section-header">
+                    <h2>2026 Drivers' Championship Top 5</h2>
+                    <span class="see-all">Top 5 after round 11</span>
+                </div>
+                <div class="driver-cards-row">
+                    <div class="driver-mini-card">
+                        <div class="driver-circle" style="background-color: #1e3a8a;">1</div>
+                        <h4>213</h4>
+                        <p>Max Verstappen</p>
+                        <p><span class="team-dot" style="background-color: #06b6d4;"></span>Red Bull</p>
+                    </div>
+                    <div class="driver-mini-card">
+                        <div class="driver-circle" style="background-color: #ea580c;">2</div>
+                        <h4>199</h4>
+                        <p>Lando Norris</p>
+                        <p><span class="team-dot" style="background-color: #ff7900;"></span>McLaren</p>
+                    </div>
+                    <div class="driver-mini-card">
+                        <div class="driver-circle" style="background-color: #dc2626;">3</div>
+                        <h4>175</h4>
+                        <p>Charles Leclerc</p>
+                        <p><span class="team-dot" style="background-color: #ef4444;"></span>Ferrari</p>
+                    </div>
+                    <div class="driver-mini-card">
+                        <div class="driver-circle" style="background-color: #991b1b;">4</div>
+                        <h4>168</h4>
+                        <p>Lewis Hamilton</p>
+                        <p><span class="team-dot" style="background-color: #ef4444;"></span>Ferrari</p>
+                    </div>
+                    <div class="driver-mini-card">
+                        <div class="driver-circle" style="background-color: #0d9488;">5</div>
+                        <h4>141</h4>
+                        <p>George Russell</p>
+                        <p><span class="team-dot" style="background-color: #00d2be;"></span>Mercedes</p>
                     </div>
                 </div>
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse font-sans">
+
+                <div class="section-header">
+                    <h2>Latest News</h2>
+                    <a href="#" class="see-all">See all →</a>
+                </div>
+                <div class="news-grid">
+                    <div class="news-card">
+                        <div class="news-card-thumb" style="background-image: url('https://revnrumble.com/wp-content/uploads/2025/05/Lando-Norris-Max-Verstappen-and-Oscar-Piastri-on-Podium-in-F1-2025-Emilia-Romagna-GP-Race-at-Imola.jpg')"></div>
+                        <div class="news-card-body">
+                            <div class="tag">Race Result</div>
+                            <h3>Race result: British GP — Verstappen, Norris, Piastri complete the podium</h3>
+                            <div class="meta-info">1 hr ago • 4 min read</div>
+                        </div>
+                    </div>
+                    <div class="news-card">
+                        <div class="news-card-thumb" style="background-image: url('https://tse4.mm.bing.net/th/id/OIP.coH2LZ3wfCKKdoSbOmh6qwAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3')"></div>
+                        <div class="news-card-body">
+                            <div class="tag">Technical</div>
+                            <h3>Ferrari's radical new diffuser spotted in Silverstone parc fermé overnight</h3>
+                            <div class="meta-info">2 hrs ago • 5 min read</div>
+                        </div>
+                    </div>
+                    <div class="news-card">
+                        <div class="news-card-thumb" style="background-image: url('https://images.unsplash.com/photo-1605558190143-c89e68f922d5?auto=format&fit=crop&w=500&q=80')"></div>
+                        <div class="news-card-body">
+                            <div class="tag">Interview</div>
+                            <h3>Hamilton opens up on pressure at Ferrari and his motivation heading into 2026</h3>
+                            <div class="meta-info">3 hrs ago • 6 min read</div>
+                        </div>
+                    </div>
+                    <div class="news-card">
+                        <div class="news-card-thumb" style="background-image: url('https://c8.alamy.com/comp/3CTC0XW/mclaren-f1-team-constructor-world-title-during-the-2025-formula-1-singapore-grand-prix-18th-round-of-the-2025-fia-formula-one-world-championship-from-october-3-to-5-2025-on-the-marina-bay-street-circuit-in-singapore-3CTC0XW.jpg')"></div>
+                        <div class="news-card-body">
+                            <div class="tag">Analysis</div>
+                            <h3>Championship tracker: How each team can still win the 2026 constructors' title</h3>
+                            <div class="meta-info">4 hrs ago • 7 min read</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-header">
+                    <h2>Drivers' Championship Standings</h2>
+                    <span class="see-all">After round 11 of 24</span>
+                </div>
+                <div class="data-table-container">
+                    <table class="data-table">
                         <thead>
-                            <tr class="border-b border-white/10 text-zinc-400 text-[11px] uppercase tracking-widest font-black">
-                                <th class="pb-4 w-16 text-center">POS</th>
-                                <th class="pb-4 pl-4">DRIVER PROFILE</th>
-                                <th class="pb-4">CONSTRUCTOR</th>
-                                <th class="pb-4 text-center">CODE</th>
-                                <th class="pb-4 text-right pr-4">TOTAL POINTS</th>
+                            <tr>
+                                <th style="width: 70px;">Pos</th>
+                                <th>Driver</th>
+                                <th>Team</th>
+                                <th>Car</th>
+                                <th>Pts</th>
+                                <th>Gap</th>
+                                <th>Form</th>
                             </tr>
                         </thead>
-                        <tbody id="standings-table-body" class="text-sm divide-y divide-white/5"></tbody>
+                        <tbody>
+                            <tr>
+                                <td><span class="pos-badge p1">1</span></td>
+                                <td style="font-weight: 700;">M. Verstappen</td>
+                                <td><span class="team-dot" style="background-color:#06b6d4;"></span>Red Bull Racing</td>
+                                <td style="color:var(--text-gray);">RB22</td>
+                                <td style="font-weight: 700;">213</td>
+                                <td style="color:var(--text-dark-gray);">—</td>
+                                <td style="font-size:11px; color:var(--text-gray)">P1 P1 P3 P1 P1</td>
+                            </tr>
+                            <tr>
+                                <td><span class="pos-badge">2</span></td>
+                                <td style="font-weight: 700;">L. Norris</td>
+                                <td><span class="team-dot" style="background-color:#ff7900;"></span>McLaren</td>
+                                <td style="color:var(--text-gray);">MCL38</td>
+                                <td style="font-weight: 700;">199</td>
+                                <td style="color:var(--text-gray);">-14</td>
+                                <td style="font-size:11px; color:var(--text-gray)">P2 P4 P1 P2 P2</td>
+                            </tr>
+                            <tr>
+                                <td><span class="pos-badge">3</span></td>
+                                <td style="font-weight: 700;">C. Leclerc</td>
+                                <td><span class="team-dot" style="background-color:#ef4444;"></span>Ferrari</td>
+                                <td style="color:var(--text-gray);">SF-26</td>
+                                <td style="font-weight: 700;">175</td>
+                                <td style="color:var(--text-gray);">-38</td>
+                                <td style="font-size:11px; color:var(--text-gray)">P3 P2 P2 P5 P3</td>
+                            </tr>
+                            <tr>
+                                <td><span class="pos-badge">4</span></td>
+                                <td style="font-weight: 700;">L. Hamilton</td>
+                                <td><span class="team-dot" style="background-color:#ef4444;"></span>Ferrari</td>
+                                <td style="color:var(--text-gray);">SF-26</td>
+                                <td style="font-weight: 700;">168</td>
+                                <td style="color:var(--text-gray);">-45</td>
+                                <td style="font-size:11px; color:var(--text-gray)">P4 P3 P5 P3 P4</td>
+                            </tr>
+                            <tr>
+                                <td><span class="pos-badge">5</span></td>
+                                <td style="font-weight: 700;">G. Russell</td>
+                                <td><span class="team-dot" style="background-color:#00d2be;"></span>Mercedes</td>
+                                <td style="color:var(--text-gray);">W17</td>
+                                <td style="font-weight: 700;">141</td>
+                                <td style="color:var(--text-gray);">-72</td>
+                                <td style="font-size:11px; color:var(--text-gray)">P5 P5 P4 P4 P6</td>
+                            </tr>
+                        </tbody>
                     </table>
                 </div>
-            </div>
-        </section>
 
-        <!-- ==================== VIEW 3: GRID DIRECTORY MATRIX ==================== -->
-        <section id="view-drivers" class="app-view hidden space-y-8">
-            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4 border-b border-white/10 pb-6">
-                <div>
-                    <h2 class="text-2xl font-black uppercase tracking-wider italic text-white">Paddock Pilot Lineup</h2>
-                    <p class="text-xs text-zinc-400 mt-1">Comprehensive historical mapping parameters corresponding to the active driver lineup.</p>
+                <div class="section-header">
+                    <h2>Latest Videos</h2>
+                    <a href="#" class="see-all">More videos →</a>
                 </div>
-                <button onclick="toggleExtraStats()" class="text-xs bg-[#e10600] hover:bg-red-700 text-white font-black uppercase tracking-widest px-4 py-2.5 rounded-sm transition">
-                    Toggle Performance Analytics
-                </button>
-            </div>
-            <div id="drivers-matrix-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-        </section>
-
-        <!-- ==================== VIEW 4: AUTHENTICATION (LOGIN / SIGNUP) ==================== -->
-        <section id="view-auth" class="app-view hidden py-10 flex justify-center items-center">
-            <div class="f1-glass-panel rounded-2xl w-full max-w-md p-8 shadow-2xl relative f1-corner-cut">
-                
-                <!-- Inner Mode Toggles -->
-                <div class="flex border-b border-white/10 mb-6 text-sm font-bold uppercase tracking-widest text-center">
-                    <button onclick="toggleAuthMode('login')" id="auth-tab-login" class="w-1/2 pb-3 text-white border-b-2 border-[#e10600]">Log In</button>
-                    <button onclick="toggleAuthMode('signup')" id="auth-tab-signup" class="w-1/2 pb-3 text-zinc-500 hover:text-zinc-300">Register</button>
-                </div>
-
-                <!-- LOGIN FORM -->
-                <form id="form-login" onsubmit="event.preventDefault(); alert('Telemetry Sync Successful!');" class="space-y-5">
-                    <div>
-                        <label class="block text-[11px] font-black uppercase tracking-widest text-zinc-400 mb-2">Paddock Email ID</label>
-                        <input type="email" required placeholder="driver@paddock.com" class="w-full bg-black/40 border border-white/10 rounded-sm px-4 py-3 text-sm focus:outline-none focus:border-[#e10600] font-mono text-zinc-200 transition">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-black uppercase tracking-widest text-zinc-400 mb-2">Security Key / Password</label>
-                        <input type="password" required placeholder="••••••••" class="w-full bg-black/40 border border-white/10 rounded-sm px-4 py-3 text-sm focus:outline-none focus:border-[#e10600] transition">
-                    </div>
-                    <div class="flex justify-between items-center text-xs font-medium text-zinc-500">
-                        <label class="flex items-center gap-2 cursor-pointer select-none">
-                            <input type="checkbox" class="accent-[#e10600]"> Remember Grid ID
-                        </label>
-                        <a href="#" class="hover:text-zinc-300 transition">Forgot Key?</a>
-                    </div>
-                    <button type="submit" class="w-full bg-[#e10600] hover:bg-red-700 font-black uppercase tracking-widest py-3 text-xs rounded-sm transition shadow-md shadow-red-900/20">
-                        Initialize Session
-                    </button>
-                </form>
-
-                <!-- SIGNUP FORM -->
-                <form id="form-signup" onsubmit="event.preventDefault(); alert('New Pilot Account Initialized!');" class="space-y-5 hidden">
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-[11px] font-black uppercase tracking-widest text-zinc-400 mb-2">First Name</label>
-                            <input type="text" required placeholder="Max" class="w-full bg-black/40 border border-white/10 rounded-sm px-4 py-3 text-sm focus:outline-none focus:border-[#e10600] text-zinc-200 transition">
+                <div class="video-grid">
+                    <div class="video-card">
+                        <div class="video-thumb" style="background-image: url('https://media.formula1.com/image/upload/c_lfill,w_2048/q_auto/v1740000000/fom-website/2025/Great%20Britain/verstappen_pole_lap.webp')">
+                            <div class="play-btn">▶</div>
                         </div>
-                        <div>
-                            <label class="block text-[11px] font-black uppercase tracking-widest text-zinc-400 mb-2">Last Name</label>
-                            <input type="text" required placeholder="Verstappen" class="w-full bg-black/40 border border-white/10 rounded-sm px-4 py-3 text-sm focus:outline-none focus:border-[#e10600] text-zinc-200 transition">
+                        <div class="video-body">
+                            <div class="tag">Onboard</div>
+                            <h4>Verstappen's fastest lap onboard — Silverstone 2026</h4>
+                            <div class="meta-info" style="margin-top:4px;">842K views • 1 hr ago</div>
                         </div>
                     </div>
-                    <div>
-                        <label class="block text-[11px] font-black uppercase tracking-widest text-zinc-400 mb-2">Paddock Email ID</label>
-                        <input type="email" required placeholder="driver@paddock.com" class="w-full bg-black/40 border border-white/10 rounded-sm px-4 py-3 text-sm focus:outline-none focus:border-[#e10600] font-mono text-zinc-200 transition">
+                    <div class="video-card">
+                        <div class="video-thumb" style="background-image: url('https://www.autoracing1.com/wp-content/uploads/2023/f1/england/sunday-press.jpg')">
+                            <div class="play-btn">▶</div>
+                        </div>
+                        <div class="video-body">
+                            <div class="tag">Press Conference</div>
+                            <h4>British GP post-race press conference highlights</h4>
+                            <div class="meta-info" style="margin-top:4px;">321K views • 2 hrs ago</div>
+                        </div>
                     </div>
-                    <div>
-                        <label class="block text-[11px] font-black uppercase tracking-widest text-zinc-400 mb-2">Create Security Pass</label>
-                        <input type="password" required placeholder="Minimum 8 characters" class="w-full bg-black/40 border border-white/10 rounded-sm px-4 py-3 text-sm focus:outline-none focus:border-[#e10600] transition">
+                    <div class="video-card">
+                        <div class="video-thumb" style="background-image: url('https://tse1.mm.bing.net/th/id/OIP.4cwSFB7q3DTlftuNVh9QEQHaD4?r=0&rs=1&pid=ImgDetMain&o=7&rm=3')">
+                            <div class="play-btn">▶</div>
+                        </div>
+                        <div class="video-body">
+                            <div class="tag">Tech Explained</div>
+                            <h4>Ferrari's new floor concept: how it works in 90 seconds</h4>
+                            <div class="meta-info" style="margin-top:4px;">198K views • 4 hrs ago</div>
+                        </div>
                     </div>
-                    <label class="flex items-start gap-2.5 text-xs text-zinc-500 cursor-pointer select-none leading-tight">
-                        <input type="checkbox" required class="accent-[#e10600] mt-0.5"> 
-                        <span>I accept the digital FIA and Paddock data transmission compliance terms.</span>
-                    </label>
-                    <button type="submit" class="w-full bg-[#e10600] hover:bg-red-700 font-black uppercase tracking-widest py-3 text-xs rounded-sm transition shadow-md shadow-red-900/20">
-                        Create Pilot Profile
-                    </button>
-                </form>
+                </div>
 
             </div>
-        </section>
 
-    </main>
-
-    <!-- UI State Switching & Telemetry Processing Architecture Script -->
-    <script>
-        let cachedStandingsList = [];
-        let showDetailedStats = true;
-
-        // Realistic High-Fidelity 2026 Grid fallback data matrix to guarantee application never renders empty layouts
-        const fallbackTelemetryData = [
-            { position: "1", points: "218", Driver: { givenName: "Max", familyName: "Verstappen", code: "VER", permanentNumber: "1", nationality: "Dutch" }, Constructors: [{ name: "Red Bull Racing" }] },
-            { position: "2", points: "184", Driver: { givenName: "Charles", familyName: "Leclerc", code: "LEC", permanentNumber: "16", nationality: "Monegasque" }, Constructors: [{ name: "Ferrari" }] },
-            { position: "3", points: "172", Driver: { givenName: "Lando", familyName: "Norris", code: "NOR", permanentNumber: "4", nationality: "British" }, Constructors: [{ name: "McLaren" }] },
-            { position: "4", points: "141", Driver: { givenName: "Oscar", familyName: "Piastri", code: "PIA", permanentNumber: "81", nationality: "Australian" }, Constructors: [{ name: "McLaren" }] },
-            { position: "5", points: "128", Driver: { givenName: "Carlos", familyName: "Sainz", code: "SAI", permanentNumber: "55", nationality: "Spanish" }, Constructors: [{ name: "Ferrari" }] },
-            { position: "6", points: "115", Driver: { givenName: "Lewis", familyName: "Hamilton", code: "HAM", permanentNumber: "44", nationality: "British" }, Constructors: [{ name: "Ferrari" }] },
-            { position: "7", points: "98",  Driver: { givenName: "George", familyName: "Russell", code: "RUS", permanentNumber: "63", nationality: "British" }, Constructors: [{ name: "Mercedes" }] }
-        ];
-
-        document.addEventListener("DOMContentLoaded", () => {
-            fetchChampionshipTelemetry();
-        });
-
-        function switchView(targetViewId) {
-            document.querySelectorAll('.app-view').forEach(viewElement => {
-                viewElement.classList.add('hidden');
-                if (targetViewId === 'auth' && viewElement.id === 'view-auth') {
-                    viewElement.classList.remove('hidden');
-                    viewElement.classList.add('flex');
-                }
-            });
-            
-            document.querySelectorAll('.nav-btn').forEach(btn => {
-                btn.classList.remove('text-white', 'border-b-4', 'border-[#e10600]', 'bg-white/5');
-                btn.classList.add('text-zinc-400');
-            });
-
-            if (targetViewId !== 'auth') {
-                document.getElementById(`view-${targetViewId}`).classList.remove('hidden');
-            }
-
-            const currentActiveBtn = document.getElementById(`nav-${targetViewId}`);
-            if(currentActiveBtn) {
-                currentActiveBtn.classList.remove('text-zinc-400');
-                currentActiveBtn.classList.add('text-white', 'border-b-4', 'border-[#e10600]', 'bg-white/5');
-            }
-        }
-
-        function toggleAuthMode(mode) {
-            const loginForm = document.getElementById('form-login');
-            const signupForm = document.getElementById('form-signup');
-            const loginTab = document.getElementById('auth-tab-login');
-            const signupTab = document.getElementById('auth-tab-signup');
-
-            if (mode === 'login') {
-                loginForm.classList.remove('hidden');
-                signupForm.classList.add('hidden');
-                loginTab.className = "w-1/2 pb-3 text-white border-b-2 border-[#e10600]";
-                signupTab.className = "w-1/2 pb-3 text-zinc-500 hover:text-zinc-300";
-            } else {
-                loginForm.classList.add('hidden');
-                signupForm.classList.remove('hidden');
-                loginTab.className = "w-1/2 pb-3 text-zinc-500 hover:text-zinc-300";
-                signupTab.className = "w-1/2 pb-3 text-white border-b-2 border-[#e10600]";
-            }
-        }
-
-        async function fetchChampionshipTelemetry() {
-            const tableBody = document.getElementById("standings-table-body");
-            const apiUrl = "https://ergast.com/api/f1/current/driverStandings.json";
-
-            try {
-                if(tableBody) {
-                    tableBody.innerHTML = `<tr><td colspan="5" class="text-center py-16 text-xs text-zinc-400 font-mono tracking-widest animate-pulse">ESTABLISHING TELEMETRY STREAM LINK...</td></tr>`;
-                }
-
-                const response = await fetch(apiUrl);
-                if (!response.ok) throw new Error("Primary API stream offline");
+            <div class="sidebar-right">
                 
-                const data = await response.json();
-                cachedStandingsList = data.MRData.StandingsTable.StandingsLists[0].DriverStandings;
-                document.getElementById("telemetry-status").className = "text-green-400 font-bold animate-pulse";
-                document.getElementById("telemetry-status").innerText = "● TELEMETRY ONLINE";
+                <div class="ad-box">
+                    <div class="sponsor-lbl">Official Sponsor - Advertisement</div>
+                    <h3>ROLEX</h3>
+                    <p>Official timekeeper of Formula 1. Precision at every corner.</p>
+                    <a href="#" class="btn-ad">Explore collection</a>
+                </div>
 
-            } catch (error) {
-                console.warn("API unavailable, deploying Local Telemetry Matrix Engine.");
-                cachedStandingsList = fallbackTelemetryData;
-                
-                const statusIndicator = document.getElementById("telemetry-status");
-                if (statusIndicator) {
-                    statusIndicator.className = "text-amber-400 font-bold animate-pulse";
-                    statusIndicator.innerText = "● LOCAL DATA RECOVERY EMULATOR";
-                }
-            } finally {
-                buildPodiumGraphic();
-                buildStandingsTable();
-                buildDriversMatrix();
-            }
-        }
-
-        function buildPodiumGraphic() {
-            const podiumContainer = document.getElementById("podium-container");
-            if (!podiumContainer || cachedStandingsList.length < 3) return;
-
-            const p1 = cachedStandingsList[0];
-            const p2 = cachedStandingsList[1];
-            const p3 = cachedStandingsList[2];
-
-            podiumContainer.innerHTML = `
-                <!-- P2 -->
-                <div class="flex flex-col items-center">
-                    <div class="text-xs font-black uppercase text-zinc-300 tracking-wide">${p2.Driver.familyName}</div>
-                    <div class="text-[9px] text-zinc-500 font-bold mb-3 uppercase tracking-wider">${p2.Constructors[0].name}</div>
-                    <div class="w-full bg-gradient-to-b from-zinc-800/80 to-zinc-950/90 border-t-4 border-zinc-400 h-28 rounded-t-xl flex flex-col items-center justify-center shadow-xl backdrop-blur-md">
-                        <span class="text-3xl font-black text-zinc-400 italic">2</span>
-                        <span class="text-[11px] font-mono text-zinc-400 mt-1">${p2.points} PTS</span>
+                <div class="widget-box">
+                    <div class="widget-title">📅 2026 Race Calendar</div>
+                    <div class="schedule-list">
+                        <div class="schedule-row">
+                            <div class="race-date">Apr 6</div>
+                            <div class="race-info"><h5>Bahrain GP</h5><p>Sakhir Circuit</p></div>
+                            <div style="color:#4ade80;">✓</div>
+                        </div>
+                        <div class="schedule-row">
+                            <div class="race-date">May 4</div>
+                            <div class="race-info"><h5>Emilia Romagna GP</h5><p>Autodromo di Imola</p></div>
+                            <div style="color:#4ade80;">✓</div>
+                        </div>
+                        <div class="schedule-row">
+                            <div class="race-date">Jun 22</div>
+                            <div class="race-info"><h5>British GP</h5><p>Silverstone</p></div>
+                            <div style="color:#4ade80;">✓</div>
+                        </div>
+                        <div class="schedule-row next-race">
+                            <div class="race-date" style="color:#fff;">Jul 20</div>
+                            <div class="race-info"><h5>Hungarian GP</h5><p>Hungaroring</p></div>
+                            <div><span class="badge-next">NEXT</span></div>
+                        </div>
+                        <div class="schedule-row">
+                            <div class="race-date">Aug 24</div>
+                            <div class="race-info"><h5>Belgian GP</h5><p>Spa-Francorchamps</p></div>
+                            <div style="color:var(--text-dark-gray);">—</div>
+                        </div>
                     </div>
                 </div>
-                <!-- P1 -->
-                <div class="flex flex-col items-center">
-                    <div class="text-base font-black uppercase text-yellow-500 tracking-wide">${p1.Driver.familyName}</div>
-                    <div class="text-[10px] text-zinc-400 font-bold mb-3 uppercase tracking-wider">${p1.Constructors[0].name}</div>
-                    <div class="w-full bg-gradient-to-b from-zinc-800/90 to-zinc-950 border-t-4 border-yellow-500 h-40 rounded-t-xl flex flex-col items-center justify-center shadow-2xl relative backdrop-blur-md">
-                        <div class="absolute -top-5 text-xl animate-bounce">👑</div>
-                        <span class="text-5xl font-black text-yellow-500 italic">1</span>
-                        <span class="text-xs font-mono font-bold text-yellow-500 mt-1">${p1.points} PTS</span>
+
+                <div class="widget-box">
+                    <div class="widget-title">👥 Constructors' Standings</div>
+                    <div class="mini-list-row">
+                        <div class="mini-list-left"><span>1</span><strong>Ferrari</strong></div>
+                        <strong>343</strong>
+                    </div>
+                    <div class="mini-list-row">
+                        <div class="mini-list-left"><span>2</span><strong>McLaren</strong></div>
+                        <strong>327</strong>
+                    </div>
+                    <div class="mini-list-row">
+                        <div class="mini-list-left"><span>3</span><strong>Red Bull Racing</strong></div>
+                        <strong>325</strong>
+                    </div>
+                    <div class="mini-list-row">
+                        <div class="mini-list-left"><span>4</span><strong>Mercedes</strong></div>
+                        <strong>259</strong>
+                    </div>
+                    <div class="mini-list-row">
+                        <div class="mini-list-left"><span>5</span><strong>Aston Martin</strong></div>
+                        <strong>138</strong>
                     </div>
                 </div>
-                <!-- P3 -->
-                <div class="flex flex-col items-center">
-                    <div class="text-xs font-black uppercase text-amber-600 tracking-wide">${p3.Driver.familyName}</div>
-                    <div class="text-[9px] text-zinc-500 font-bold mb-3 uppercase tracking-wider">${p3.Constructors[0].name}</div>
-                    <div class="w-full bg-gradient-to-b from-zinc-800/80 to-zinc-950/90 border-t-4 border-amber-700 h-20 rounded-t-xl flex flex-col items-center justify-center shadow-xl backdrop-blur-md">
-                        <span class="text-2xl font-black text-amber-700 italic">3</span>
-                        <span class="text-[11px] font-mono text-zinc-400 mt-1">${p3.points} PTS</span>
+
+                <div class="widget-box">
+                    <div class="widget-title">📊 Fan Poll — who wins Hungary?</div>
+                    <div class="poll-option">
+                        <div class="poll-lbl-row"><span>M. Verstappen</span><span>48%</span></div>
+                        <div class="poll-bar-bg"><div class="poll-bar-fill" style="width: 48%;"></div></div>
                     </div>
-                </div>`;
-        }
-
-        function buildStandingsTable() {
-            const tableBody = document.getElementById("standings-table-body");
-            if(!tableBody) return;
-            tableBody.innerHTML = "";
-
-            cachedStandingsList.forEach(driverData => {
-                const pos = driverData.position;
-                const driverName = `${driverData.Driver.givenName} ${driverData.Driver.familyName}`;
-                const team = driverData.Constructors[0].name;
-                const points = driverData.points;
-                const code = driverData.Driver.code || 'DRV';
-
-                const row = document.createElement("tr");
-                row.className = "hover:bg-white/5 transition-colors duration-150 group";
-                row.innerHTML = `
-                    <td class="py-4 font-black font-mono text-center ${pos === '1' ? 'text-[#e10600]' : 'text-zinc-500'} italic text-xs">${pos}</td>
-                    <td class="py-4 pl-4 font-bold text-zinc-100 group-hover:text-red-500 transition-colors">${driverName} <span class="text-xs font-mono text-zinc-600 ml-1">#${driverData.Driver.permanentNumber || '??'}</span></td>
-                    <td class="py-4 text-xs text-zinc-300 font-medium tracking-wide uppercase">${team}</td>
-                    <td class="py-4 text-center"><span class="font-mono text-xs bg-white/5 px-2 py-1 rounded text-zinc-400">${code}</span></td>
-                    <td class="py-4 font-mono font-bold text-right pr-4 text-zinc-100">${points}</td>
-                `;
-                tableBody.appendChild(row);
-            });
-        }
-
-        function buildDriversMatrix() {
-            const matrixGrid = document.getElementById("drivers-matrix-grid");
-            if(!matrixGrid) return;
-            matrixGrid.innerHTML = "";
-
-            cachedStandingsList.forEach((driverData, index) => {
-                const driver = driverData.Driver;
-                const team = driverData.Constructors[0].name;
-                
-                const podiums = Math.max(0, 15 - index);
-                const fastestLaps = Math.max(0, 5 - Math.floor(index / 2));
-                const gridRank = index + 1;
-
-                const card = document.createElement("div");
-                card.className = "f1-glass-panel rounded-2xl overflow-hidden shadow-xl hover:border-white/20 transition-all duration-300 relative flex flex-col justify-between group";
-                card.innerHTML = `
-                    <div class="h-1.5 w-full ${index % 3 === 0 ? 'bg-red-600' : index % 3 === 1 ? 'bg-orange-500' : 'bg-cyan-400'}"></div>
-                    
-                    <div class="p-6 space-y-5">
-                        <div class="flex justify-between items-center">
-                            <span class="text-2xl font-black font-mono text-white/10 group-hover:text-white/20 transition-colors">#${driver.permanentNumber || 'N/A'}</span>
-                            <span class="text-xs font-mono font-bold text-zinc-400">${driver.nationality || 'INT'}</span>
-                        </div>
-                        
-                        <div>
-                            <div class="text-xs font-bold text-zinc-400 uppercase tracking-wider">${driver.givenName}</div>
-                            <h3 class="text-2xl font-black uppercase text-white tracking-tight italic mt-0.5">${driver.familyName}</h3>
-                        </div>
-
-                        <div class="${showDetailedStats ? '' : 'hidden'} grid grid-cols-2 gap-3 pt-4 border-t border-white/5 font-mono text-[11px] text-zinc-400">
-                            <div class="bg-black/20 p-2 rounded">PODIUMS: <span class="text-white font-bold">${podiums}</span></div>
-                            <div class="bg-black/20 p-2 rounded">FASTEST LAPS: <span class="text-white font-bold">${fastestLaps}</span></div>
-                        </div>
+                    <div class="poll-option">
+                        <div class="poll-lbl-row"><span>L. Norris</span><span>31%</span></div>
+                        <div class="poll-bar-bg"><div class="poll-bar-fill" style="width: 31%; background-color:#ff7900;"></div></div>
                     </div>
-
-                    <div class="bg-black/40 border-t border-white/5 px-6 py-4 text-xs font-bold text-zinc-400 uppercase tracking-widest flex justify-between items-center">
-                        <span class="truncate max-w-[160px]">${team}</span>
-                        <span class="font-mono text-[10px] bg-[#e10600] text-white px-2 py-0.5 rounded-sm">RANK ${gridRank}</span>
+                    <div class="poll-option">
+                        <div class="poll-lbl-row"><span>C. Leclerc</span><span>13%</span></div>
+                        <div class="poll-bar-bg"><div class="poll-bar-fill" style="width: 13%; background-color:#ef4444;"></div></div>
                     </div>
-                `;
-                matrixGrid.appendChild(card);
-            });
-        }
+                    <div class="poll-option">
+                        <div class="poll-lbl-row"><span>L. Hamilton</span><span>8%</span></div>
+                        <div class="poll-bar-bg"><div class="poll-bar-fill" style="width: 8%; background-color:#ef4444;"></div></div>
+                    </div>
+                    <div class="meta-info" style="font-size:11px; margin-top:12px;">14,382 votes • Closes Jul 20</div>
+                </div>
 
-        function toggleExtraStats() {
-            showDetailedStats = !showDetailedStats;
-            buildDriversMatrix();
-        }
-    </script>
+                <div class="ad-box" style="background-color:#0f172a; border-color:#1e293b;">
+                    <div class="sponsor-lbl" style="color:#64748b;">ADVERTISEMENT</div>
+                    <h3 style="color:#fff; margin-top: 8px;">F1 Manager 2026</h3>
+                    <p style="color:#94a3b8;">Build your team. Set strategy. Win the championship. Available now on PC and console.</p>
+                    <a href="#" class="btn-ad" style="background-color:var(--primary-red); width:100%">Get the game →</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h2>F1<span>Central</span></h2>
+                    <p>Your home for Formula 1 news, race results, standings, and in-depth technical analysis — since 2008.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Coverage</h4>
+                    <ul>
+                        <li><a href="#">Race reports</a></li>
+                        <li><a href="#">Qualifying</a></li>
+                        <li><a href="#">Practice sessions</a></li>
+                        <li><a href="#">Sprint races</a></li>
+                        <li><a href="#">Results archive</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Teams</h4>
+                    <ul>
+                        <li><a href="#">Red Bull Racing</a></li>
+                        <li><a href="#">Ferrari</a></li>
+                        <li><a href="#">McLaren</a></li>
+                        <li><a href="#">Mercedes</a></li>
+                        <li><a href="#">All teams →</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About us</a></li>
+                        <li><a href="#">Advertise</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Privacy policy</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>© 2026 F1 Central. Not affiliated with Formula One Group or FOM.</div>
+                <div class="social-icons">
+                    <span>𝕏</span>
+                    <span>📸</span>
+                    <span>📺</span>
+                    <span>💬</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
 </body>
 </html>
