@@ -1,0 +1,86 @@
+/* Content ეს არის თავად ელემენტის რეალური შიგთავსი მისი ზომები კონტროლდება width და height თვისებებით.
+Padding
+ეს არის სივრცე კონტენტსა და ბორდერს შორის. გამოიყენება იმისათვის, რომ კონტენტი მჭიდროდ არ ეკვროდეს ჩარჩოს და ჰქონდეს "სუნთქვის" საშუალება.
+
+Border ეს არის ხაზი, რომელიც ერტყმის გარს Padding-სა და კონტენტს. ჩვენ შეგვიძლია განვსაზღვროთ მისი სისქე სტილი 
+
+Margin ეს არის სრულიად ცარიელი და გამჭვირვალე სივრცე ჩარჩოს გარეთ. გამოიყენება სხვადასხვა ელემენტებს შორის მანძილის დასაცავად, რათა ერთმანეთს არ მიეწებონ. */
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: whitesmoke;
+    padding: 20px;
+}
+
+.card-container {
+    background-color: #46c2e6;
+    width: 100%;
+    max-width: 800px;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    padding: 20px;
+}
+
+.login-box {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 360px;
+    padding: 40px 30px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.login-box h2 {
+    color: #46c2e6;
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 25px;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #dcdcdc;
+    font-size: 14px;
+    outline: none;
+    color: #333;
+    transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+    border-color: #999;
+}
+
+.input-group input::placeholder {
+    color: #8e8e8e;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #46c2e6;
+    color: white;
+    border: none;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.2s;
+}

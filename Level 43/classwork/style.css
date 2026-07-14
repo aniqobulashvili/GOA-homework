@@ -1,0 +1,26 @@
+/* :link — მოქმედებს ლინკებზე რომლებიც მომხმარებელს ჯერ არ მოუნახულებია. */
+/* :visited — მოქმედებს ბმულებზე რომლებიც მომხმარებელმა უკვე ერთხელ მაინც მოინახულა */
+/* :hover — აქტიურდება მაშინ როდესაც მომხმარებელი ელემენტს მაუსს მიუტანს. */
+/* :active — მოქმედებს იმ მომენტში, როდესაც მომხმარებელი ელემენტს დააჭერს და ხელს არ აუშვებს. */
+
+
+.link-unvisited:link {
+    color: green;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.link-visited:visited {
+    color: purple;
+    text-decoration: line-through;
+}
+
+.link-hover:hover {
+    color: white;
+    background-color: orange;
+
+}
+
+.link-active:active {
+    color: red;
+}
