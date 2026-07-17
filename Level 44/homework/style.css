@@ -1,0 +1,155 @@
+/* როდესაც ფორმაში ბევრი სხვადასხვა ტიპის ველია მაგრამ ჩვენ გვინდა მხოლოდ ტექსტური ველების (input type="text") გასტილვა, ვიყენებთ CSS-ის ატრიბუტის სელექტორს [attribute="value"]. */
+/* CSS-ში ყოველი ელემენტი განიხილება როგორც მართკუთხა ყუთი. ამას ეწოდება Box Model და ის შედგება 4 ძირითადი შრისგან. */
+
+/* 
+1. CONTENT (შიგთავსი / კონტენტი)
+------------------------------------------
+ეს არის თავად ელემენტის შიგთავსი (ტექსტი, სურათი, ვიდეო და ა.შ.).
+მისი ზომები განისაზღვრება 'width' (სიგანე) და 'height' (სიმაღლე) თვისებებით.
+*/
+
+/* .content-example-1 {
+    width: 300px;
+    height: 150px;
+}
+
+.content-example-2 {
+    max-width: 100%;
+    height: auto;
+} */
+
+/* 
+2. PADDING
+ეს არის სივრცე კონტენტსა და ჩარჩოს (Border) შორის.
+ის ზრდის ელემენტის შიდა სივრცეს და იღებს ელემენტის ფონის ფერს.
+*/
+
+/* .padding-example-1 {
+    padding: 20px;
+}
+
+.padding-example-2 {
+    padding: 10px 15px;
+} */
+
+
+/* 
+3. BORDER
+ეს არის ხაზი, რომელიც გარს ერტყმის Padding-სა და კონტენტს.
+შეგვიძლია განვუსაზღვროთ სისქე, სტილი (მყარი, წყვეტილი) და ფერი.
+*/
+
+/* .border-example-1 {
+    border: 2px solid #3498db;
+}
+
+.border-example-2 {
+    border-bottom: 3px  #e74c3c;
+} */
+
+
+/* 
+4. MARGIN (გარე დაშორება)
+ეს არის სრულიად ცარიელი სივრცე ჩარჩოს გარეთ.
+ის აშორებს მიმდინარე ელემენტს სხვა მეზობელი ელემენტებისგან.
+მას არ აქვს ფონი
+*/
+
+/* .margin-example-1 {
+    margin: 0 auto;
+}
+
+.margin-example-2 {
+    margin-bottom: 25px;
+} */
+
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: radial-gradient(circle at top left, #3d2f44 0%, #15243a 100%);
+    overflow: hidden;
+}
+
+.login-card {
+    background: linear-gradient(135deg, rgba(40, 35, 55, 0.6) 0%, rgba(20, 28, 45, 0.7) 100%);
+    padding: 60px 45px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(8px);
+    text-align: center;
+}
+
+h1 {
+    color: #ffffff;
+    font-size: 2.4rem;
+    font-weight: 500;
+    margin-bottom: 35px;
+    letter-spacing: 0.5px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+input {
+    width: 100%;
+    padding: 14px 18px;
+    background: rgba(18, 20, 30, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+input::placeholder {
+    color: #5c6475;
+}
+
+input:focus {
+    border-color: rgba(92, 176, 255, 0.5);
+    background: rgba(18, 20, 30, 0.85);
+}
+
+button {
+    margin-top: 10px;
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    background: linear-gradient(to bottom, #5baefc, #2b75ca);
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 15px rgba(43, 117, 202, 0.3);
+}
+
+button:hover {
+    background: linear-gradient(to bottom, #6cbdff, #3480d6);
+    box-shadow: 0 6px 20px rgba(43, 117, 202, 0.45);
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 10px rgba(43, 117, 202, 0.3);
+}
