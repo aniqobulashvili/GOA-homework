@@ -1,0 +1,79 @@
+/* 1) FLEX 
+ელემენტს ხდის ფლექს-კონტეინერად.
+საშუალებას გვაძლევს შვილეული ელემენტები  მარტივად განვალაგოთ
+2) JUSTIFY-CONTENT
+განაზღვრავს ფლექს-ელემენტების განლაგებას მთავარი ღერძის  გასწვრივ.
+3) ALIGN-ITEMS
+განსაზღვრავს ფლექს-ელემენტების განლაგებას ვერტიკალური ღერძის გასწვრივ. */
+
+.container {
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    height: 100vh; 
+    background-color: #f0f0f0;
+    }
+
+    .centered-box {
+    width: 200px;
+    height: 200px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    }
+
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background-color: #d6e2f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.card {
+    background-color: #ffffff;
+    padding: 16px;
+    border-radius: 20px;
+    width: 320px;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+}
+
+.qr-code {
+    background-color: #2c7dfa;
+    border-radius: 12px;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.qr-code img {
+    width: 160px;
+    height: 160px;
+    border-radius: 8px;
+}
+
+.card h2 {
+    color: #1f3251;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    line-height: 1.3;
+}
+
+.card p {
+    color: #7b879d;
+    font-size: 15px;
+    line-height: 1.4;
+    padding: 0 10px;
+    margin-bottom: 10px;
+}

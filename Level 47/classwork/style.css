@@ -1,0 +1,87 @@
+/* 1) FLEX 
+ელემენტს ხდის ფლექს-კონტეინერად.
+საშუალებას გვაძლევს შვილეული ელემენტები  მარტივად განვალაგოთ
+2) JUSTIFY-CONTENT
+განაზღვრავს ფლექს-ელემენტების განლაგებას მთავარი ღერძის  გასწვრივ.
+3) ALIGN-ITEMS
+განსაზღვრავს ფლექს-ელემენტების განლაგებას ვერტიკალური ღერძის გასწვრივ. */
+
+/* justify-content განსაზღვრავს როგორ გადანაწილდეს ელემენტები მთავარი ღერძის გასწვრივ. */
+/* align-items განსაზღვრავს როგორ განლაგდნენ ელემენტები კვეთით ღერძზე. */
+/* flex-wrap განსაზღვრავს უნდა გადავიდნენ თუ არა ელემენტები ახალ ხაზზე, თუ კონტეინერში ადგილი აღარ არის. */
+/* flex-flow ეს არის კომბინირებული თვისება რომელიც აერთიანებს flex-direction-ს და flex-wrap-ს. */
+/* align-content აკონტროლებს ამ ხაზების განაწილებას კვეთით ღერძზე. */
+/* align-self იწერება შვილ ელემენტზე და გადაფარავს მშობლის align-items თვისებას კონკრეტულად ამ ერთი ელემენტისთვის. */
+/* order იწერება შვილ ელემენტზე და ცვლის მის ვიზუალურ თანმიმდევრობას HTML-ში კოდის შეცვლის გარეშე. */
+
+*{
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.card{
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.avatar{
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    margin-bottom: 24px;
+}
+
+.name{
+    color: white;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.location{
+    color: greenyellow;
+    font-size: 14px;
+    font-weight: 400px;
+    margin-bottom: 24px;
+}
+
+.bio{
+    color:rgb(158, 158, 158);
+    font-size: 14px;
+    font-weight: 400;
+    margin-bottom: 24px;
+}
+
+.links{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.social-links{
+    display: block;
+    background-color: grey;
+    color: white;
+    padding: 14px 16px;
+    border-radius: 8ps;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.social-links:hover{
+    background-color: rgb(201, 201, 201);
+    color: #000000;
+}

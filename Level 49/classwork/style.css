@@ -1,0 +1,112 @@
+/* justify-content განსაზღვრავს როგორ გადანაწილდეს ელემენტები მთავარი ღერძის გასწვრივ. */
+/* align-items განსაზღვრავს როგორ განლაგდნენ ელემენტები კვეთით ღერძზე. */
+/* flex-wrap განსაზღვრავს უნდა გადავიდნენ თუ არა ელემენტები ახალ ხაზზე, თუ კონტეინერში ადგილი აღარ არის. */
+/* flex-flow ეს არის კომბინირებული თვისება რომელიც აერთიანებს flex-direction-ს და flex-wrap-ს. */
+/* align-content აკონტროლებს ამ ხაზების განაწილებას კვეთით ღერძზე. */
+/* align-self იწერება შვილ ელემენტზე და გადაფარავს მშობლის align-items თვისებას კონკრეტულად ამ ერთი ელემენტისთვის. */
+/* order იწერება შვილ ელემენტზე და ცვლის მის ვიზუალურ თანმიმდევრობას HTML-ში კოდის შეცვლის გარეშე. */
+
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Lexend Deca', sans-serif;
+    background-color: #f2f2f2;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    display: flex;
+    max-width: 900px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.card {
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.sedan {
+    background-color: #e67e22;
+}
+
+.suv {
+    background-color: #006978;
+}
+
+.luxury {
+    background-color: #004040;
+}
+
+.icon {
+    font-size: 30px;
+    margin-bottom: 25px;
+    background: rgba(0, 0, 0, 0.15);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card h2 {
+    font-family: 'Big Shoulders Display', sans-serif;
+    color: white;
+    text-transform: uppercase;
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.card p {
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.6;
+    margin-bottom: 50px;
+}
+
+.btn {
+    margin-top: auto;
+    background-color: #ffffff;
+    border-radius: 25px;
+    padding: 12px 25px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+.sedan .btn {
+    color: #e67e22;
+}
+
+.suv .btn {
+    color: #006978;
+}
+
+.luxury .btn {
+    color: #004040;
+}
+
+.btn:hover {
+    background-color: transparent;
+    color: white;
+    outline: 2px solid white;
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        max-width: 320px;
+    }
+}
