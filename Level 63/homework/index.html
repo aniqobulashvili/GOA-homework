@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Maison Soleil hotel booking confirmation.">
+    <title>Frontend Mentor | Hotel booking confirmation page</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#" aria-label="Maison Soleil home">
+            <img src="assets/images/icon-sun.svg" alt="">
+            <span>Maison<br>Soleil</span>
+        </a>
+
+        <nav aria-label="Guest navigation">
+            <a class="active" href="#"><img src="assets/images/icon-bed.svg" alt=""> <span>Your stay</span><b>1</b></a>
+            <a href="#"><img src="assets/images/icon-house.svg" alt=""> <span>The house</span></a>
+            <a href="#"><img src="assets/images/icon-pin.svg" alt=""> <span>Around town</span></a>
+            <a href="#"><img src="assets/images/icon-breakfast.svg" alt=""> <span>Breakfast</span></a>
+            <a href="#"><img src="assets/images/icon-mail.svg" alt=""> <span>Messages</span></a>
+        </nav>
+
+        <div class="weather">
+            <p>Today in Cassis</p>
+            <div><strong>27°</strong><img src="assets/images/icon-weather.svg" alt=""></div>
+            <span>Sunny · light breeze</span>
+        </div>
+
+        <footer class="sidebar-footer">
+            <p>Est. 1987</p>
+            <p>Maison Soleil · 12 Rue des Oliviers · Cassis</p>
+            <p>© 2026 Maison Soleil</p>
+        </footer>
+    </aside>
+
+    <button class="menu-button" type="button" aria-controls="sidebar" aria-expanded="false">
+        <img src="assets/images/icon-menu.svg" alt="Open menu">
+    </button>
+
+    <main class="main-content">
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">Booking · Confirmed</p>
+                <h1>Bienvenue, <em>Lucia.</em></h1>
+            </div>
+            <div class="header-actions">
+                <button type="button" id="printButton">Print receipt</button>
+                <button class="dark" type="button" id="calendarButton">Add to calendar</button>
+            </div>
+        </header>
+
+        <section class="booking-cards" aria-label="Booking details">
+            <article class="receipt-card">
+                <div class="receipt-heading">
+                    <div><p>Receipt</p><h2>Your stay</h2></div>
+                    <div class="receipt-number"><span>№ MS–2026</span><span>0421–AH</span></div>
+                </div>
+
+                <div class="stay-dates">
+                    <div>
+                        <p>Check in</p>
+                        <strong>25 Apr</strong>
+                        <span>Saturday · 15:00</span>
+                    </div>
+                    <div>
+                        <p>Check out</p>
+                        <strong>29 Apr</strong>
+                        <span>Wednesday · 11:00</span>
+                    </div>
+                </div>
+
+                <div class="charges">
+                    <p><span>Room · La Garrigue · 4 nights</span><strong>€ 620.00</strong></p>
+                    <p><span>Breakfast · 2 guests</span><strong>€ 96.00</strong></p>
+                    <p><span>Tourist tax</span><strong>€ 14.40</strong></p>
+                </div>
+
+                <div class="receipt-total">
+                    <div><p>Total paid</p><strong>€ 730.40</strong></div>
+                    <img src="assets/images/icon-barcode.svg" alt="Booking barcode">
+                </div>
+
+                <p class="paid">Paid · Wise · GBP</p>
+            </article>
+
+            <article class="welcome-card">
+                <p class="welcome-label">Welcome card</p>
+                <img src="assets/images/illustration-sun.svg" alt="" class="sun-illustration">
+                <h2>A note from your host, <em>Margaux.</em></h2>
+                <p class="welcome-message">
+                    We're so glad you're coming. The shutters will be open, the lemonade cold,
+                    and the cat - Poivre - pretending not to notice you.
+                </p>
+                <div class="room"><span>Room</span><strong>La Garrigue</strong></div>
+            </article>
+        </section>
+
+        <p class="hover-note">✦ Hover to fan ✦</p>
+
+        <section class="guest-info" aria-label="Guest information">
+            <article class="info-card">
+                <header><span class="icon terracotta"><img src="assets/images/icon-key.svg" alt=""></span><p>Arrival</p><strong>01</strong></header>
+                <h2>Check-in from 15:00</h2>
+                <p class="date">Sat, 25 April</p>
+                <p class="detail">Ring the brass bell by the blue door. If we're at the market, the key is in the terracotta pot by the olive tree.</p>
+            </article>
+
+            <article class="info-card">
+                <header><span class="icon blue"><img src="assets/images/icon-wifi.svg" alt=""></span><p>Wifi</p><strong>02</strong></header>
+                <h2>Le Soleil · Guest</h2>
+                <p class="password-label">Password below</p>
+                <dl>
+                    <div><dt>Network</dt><dd>Le Soleil · Guest</dd></div>
+                    <div><dt>Password</dt><dd><span id="wifiPassword">soleil-2026</span><button type="button" id="copyButton">Copy</button></dd></div>
+                </dl>
+            </article>
+
+            <article class="info-card">
+                <header><span class="icon rose"><img src="assets/images/icon-breakfast-outline.svg" alt=""></span><p>Breakfast</p><strong>03</strong></header>
+                <h2>Served 8 – 10:30</h2>
+                <p class="date">On the terrace</p>
+                <p class="detail">Fresh figs, Marseille honey, pain au levain, and espresso. Gluten-free option? Leave a note the night before.</p>
+            </article>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

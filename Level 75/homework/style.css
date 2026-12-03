@@ -1,0 +1,231 @@
+﻿@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&display=swap");
+
+:root {
+    --very-dark: hsl(217, 19%, 35%);
+    --desaturated: hsl(214, 17%, 51%);
+    --grayish: hsl(212, 23%, 69%);
+    --light-gray: hsl(210, 46%, 95%);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: var(--light-gray);
+    color: var(--very-dark);
+    font-family: "Manrope", sans-serif;
+}
+
+.card {
+    position: relative;
+    width: min(730px, calc(100vw - 48px));
+    min-height: 280px;
+    display: grid;
+    grid-template-columns: 285px 1fr;
+    overflow: visible;
+    border-radius: 10px;
+    background: white;
+    box-shadow: 0 30px 50px hsla(217, 19%, 35%, 0.12);
+}
+
+.card-image {
+    min-height: 280px;
+    border-radius: 10px 0 0 10px;
+    background: url("images/drawers.jpg") 0 50% / cover no-repeat;
+}
+
+.card-content {
+    padding: 32px 40px;
+}
+
+.card-content h1 {
+    margin: 0 0 14px;
+    font-size: 20px;
+    line-height: 1.4;
+}
+
+.description {
+    margin: 0;
+    color: var(--desaturated);
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.author {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.author img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.author div {
+    display: grid;
+    gap: 2px;
+    font-size: 13px;
+}
+
+.author strong {
+    font-size: 13px;
+}
+
+.author time {
+    color: var(--grayish);
+}
+
+.share-button {
+    position: relative;
+    z-index: 3;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: var(--light-gray);
+    cursor: pointer;
+    transition: background 180ms ease;
+}
+
+.share-button img {
+    width: 15px;
+}
+
+.share-button:hover,
+.share-button.active {
+    background: var(--desaturated);
+}
+
+.share-button.active img {
+    filter: brightness(0) invert(1);
+}
+
+.share-panel {
+    position: absolute;
+    z-index: 2;
+    right: -68px;
+    bottom: 96px;
+    width: 248px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 0 36px;
+    border-radius: 10px;
+    background: var(--very-dark);
+    box-shadow: 0 10px 20px hsla(217, 19%, 35%, 0.18);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: 180ms ease;
+}
+
+.share-panel::after {
+    content: "";
+    position: absolute;
+    left: calc(50% - 7px);
+    bottom: -12px;
+    border: 12px solid transparent;
+    border-top-color: var(--very-dark);
+    border-bottom: 0;
+}
+
+.share-panel.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.share-panel > span {
+    color: var(--grayish);
+    font-size: 13px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+.social-links {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.social-links a {
+    height: 20px;
+    display: grid;
+    place-items: center;
+}
+
+.social-links img {
+    width: 20px;
+    height: 20px;
+}
+
+@media (max-width: 680px) {
+    body {
+        padding: 24px;
+    }
+
+    .card {
+        width: min(327px, calc(100vw - 48px));
+        grid-template-columns: 1fr;
+        grid-template-rows: 200px 1fr;
+    }
+
+    .card-image {
+        min-height: 200px;
+        border-radius: 10px 10px 0 0;
+        background-position: 50% 38%;
+    }
+
+    .card-content {
+        padding: 36px 32px 20px;
+    }
+
+    .card-content h1 {
+        margin-bottom: 12px;
+        font-size: 16px;
+        line-height: 1.55;
+    }
+
+    .description {
+        line-height: 1.7;
+    }
+
+    .card-footer {
+        height: 64px;
+        margin-top: 10px;
+    }
+
+    .share-panel {
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 64px;
+        border-radius: 0 0 10px 10px;
+        padding: 0 32px;
+        box-shadow: none;
+        transform: translateY(0);
+    }
+
+    .share-panel::after {
+        display: none;
+    }
+}
+

@@ -1,0 +1,228 @@
+:root {
+    --very-dark-magenta: hsl(300, 43%, 22%);
+    --soft-pink: hsl(333, 80%, 67%);
+    --dark-grayish-magenta: hsl(303, 10%, 53%);
+    --light-grayish-magenta: hsl(300, 24%, 96%);
+    --white: hsl(0, 0%, 100%);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    padding: 118px 24px;
+    background:
+        url("images/bg-pattern-top-desktop.svg") left top / 584px 362px no-repeat,
+        url("images/bg-pattern-bottom-desktop.svg") right bottom / 1085px 673px no-repeat,
+        var(--white);
+    color: var(--very-dark-magenta);
+    font-family: "League Spartan", sans-serif;
+}
+
+.proof-section {
+    width: min(1110px, 100%);
+}
+
+.top-content {
+    display: grid;
+    grid-template-columns: 445px 1fr;
+    align-items: center;
+    gap: 120px;
+}
+
+.intro h1 {
+    max-width: 420px;
+    margin: 0;
+    font-size: 56px;
+    line-height: 0.88;
+    letter-spacing: -2px;
+}
+
+.intro p {
+    max-width: 445px;
+    margin: 26px 0 0;
+    color: var(--dark-grayish-magenta);
+    font-size: 19px;
+    line-height: 1.35;
+}
+
+.ratings {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.rating {
+    width: 445px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding: 0 32px;
+    border-radius: 8px;
+    background: var(--light-grayish-magenta);
+    font-size: 17px;
+}
+
+.rating-two {
+    margin-left: 48px;
+}
+
+.rating-three {
+    margin-left: 96px;
+}
+
+.stars {
+    display: flex;
+    gap: 8px;
+}
+
+.stars img {
+    width: 17px;
+    height: 16px;
+}
+
+.reviews {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+    gap: 30px;
+    margin-top: 71px;
+}
+
+.review {
+    min-height: 234px;
+    padding: 40px 32px 35px;
+    border-radius: 8px;
+    background: var(--very-dark-magenta);
+    color: var(--white);
+}
+
+.review-two {
+    margin-top: 16px;
+}
+
+.review-three {
+    margin-top: 32px;
+}
+
+.review header {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+}
+
+.review header img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.review h2 {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.1;
+}
+
+.review header p {
+    margin: 5px 0 0;
+    color: var(--soft-pink);
+    line-height: 1;
+}
+
+.review blockquote {
+    margin: 27px 0 0;
+    font-size: 17px;
+    line-height: 1.35;
+}
+
+@media (max-width: 1050px) {
+    body {
+        padding: 82px 24px;
+        background:
+            url("images/bg-pattern-top-mobile.svg") left top / 374px 232px no-repeat,
+            url("images/bg-pattern-bottom-mobile.svg") right bottom / 375px 503px no-repeat,
+            var(--white);
+    }
+
+    .top-content {
+        grid-template-columns: 1fr;
+        gap: 49px;
+        text-align: center;
+    }
+
+    .intro h1,
+    .intro p {
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .ratings {
+        align-items: center;
+    }
+
+    .rating,
+    .rating-two,
+    .rating-three {
+        margin-left: 0;
+    }
+
+    .reviews {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        max-width: 445px;
+        margin: 49px auto 0;
+    }
+
+    .review,
+    .review-two,
+    .review-three {
+        margin-top: 0;
+    }
+}
+
+@media (max-width: 500px) {
+    body {
+        display: block;
+        padding: 82px 24px 99px;
+    }
+
+    .proof-section {
+        margin: 0 auto;
+    }
+
+    .intro h1 {
+        max-width: 327px;
+        font-size: 40px;
+        line-height: 0.82;
+        letter-spacing: -1.5px;
+    }
+
+    .intro p {
+        max-width: 327px;
+        margin-top: 24px;
+    }
+
+    .rating {
+        width: 100%;
+        height: 78px;
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .reviews {
+        gap: 16px;
+    }
+
+    .review {
+        min-height: 248px;
+        padding: 40px 32px 32px;
+    }
+}

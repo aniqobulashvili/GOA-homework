@@ -1,0 +1,59 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A Fylo data storage usage component.">
+    <title>Frontend Mentor | Fylo data storage component</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="storage">
+        <section class="storage-actions" aria-label="Fylo controls">
+            <img class="logo" src="images/logo.svg" alt="Fylo">
+            <div class="action-buttons">
+                <button type="button" aria-label="Document">
+                    <img src="images/icon-document.svg" alt="">
+                </button>
+                <button type="button" aria-label="Folder">
+                    <img src="images/icon-folder.svg" alt="">
+                </button>
+                <button type="button" aria-label="Upload">
+                    <img src="images/icon-upload.svg" alt="">
+                </button>
+            </div>
+        </section>
+
+        <section class="storage-info" aria-label="Data storage usage">
+            <p>You’ve used <strong>815 GB</strong> of your storage</p>
+
+            <div
+                class="progress"
+                role="progressbar"
+                aria-label="Storage used"
+                aria-valuemin="0"
+                aria-valuemax="1000"
+                aria-valuenow="815"
+            >
+                <div class="progress-value">
+                    <span></span>
+                </div>
+            </div>
+
+            <div class="limits" aria-label="Storage limits">
+                <span>0 GB</span>
+                <span>1000 GB</span>
+            </div>
+
+            <div class="storage-left" aria-label="185 GB left">
+                <strong>185</strong>
+                <span>GB Left</span>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

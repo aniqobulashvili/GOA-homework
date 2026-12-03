@@ -1,0 +1,141 @@
+:root {
+    --purple-50: hsl(260, 100%, 95%);
+    --purple-300: hsl(264, 82%, 80%);
+    --purple-500: hsl(263, 55%, 52%);
+    --white: hsl(0, 0%, 100%);
+    --grey-100: hsl(214, 17%, 92%);
+    --grey-200: hsl(0, 0%, 81%);
+    --grey-400: hsl(224, 10%, 45%);
+    --grey-500: hsl(217, 19%, 35%);
+    --dark-blue: hsl(219, 29%, 14%);
+    --black: hsl(0, 0%, 7%);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    padding: 72px 24px;
+    background: var(--grey-100);
+    font-family: "Barlow Semi Condensed", sans-serif;
+    font-size: 13px;
+}
+
+.testimonials {
+    width: min(1110px, 100%);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, auto);
+    gap: 24px 30px;
+}
+
+.testimonial {
+    padding: 26px 32px 32px;
+    border-radius: 8px;
+    box-shadow: 20px 30px 45px hsla(217, 19%, 35%, 0.12);
+}
+
+.testimonial header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.testimonial header img {
+    width: 32px;
+    height: 32px;
+    border: 2px solid hsla(0, 0%, 100%, 0.5);
+    border-radius: 50%;
+}
+
+.testimonial h2,
+.testimonial p {
+    margin: 0;
+}
+
+.testimonial h2 {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+}
+
+.testimonial header p {
+    margin-top: 4px;
+    font-size: 11px;
+    opacity: 0.5;
+}
+
+.testimonial h3 {
+    position: relative;
+    margin: 18px 0 16px;
+    font-size: 20px;
+    line-height: 1.2;
+}
+
+.testimonial .quote {
+    line-height: 1.42;
+    opacity: 0.7;
+}
+
+.testimonial-daniel {
+    grid-column: 1 / 3;
+    background: url("images/bg-pattern-quotation.svg") top right 80px / 104px 102px no-repeat, var(--purple-500);
+    color: var(--white);
+}
+
+.testimonial-daniel header img,
+.testimonial-patrick header img {
+    border-color: var(--purple-300);
+}
+
+.testimonial-jonathan {
+    background: var(--grey-500);
+    color: var(--white);
+}
+
+.testimonial-jeanette {
+    background: var(--white);
+    color: var(--grey-500);
+}
+
+.testimonial-patrick {
+    grid-column: 2 / 4;
+    background: var(--dark-blue);
+    color: var(--grey-100);
+}
+
+.testimonial-kira {
+    grid-column: 4;
+    grid-row: 1 / 3;
+    background: var(--white);
+    color: var(--grey-500);
+}
+
+@media (max-width: 900px) {
+    body {
+        display: block;
+        padding: 71px 24px;
+    }
+
+    .testimonials {
+        max-width: 327px;
+        margin: 0 auto;
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        gap: 24px;
+    }
+
+    .testimonial-daniel,
+    .testimonial-patrick,
+    .testimonial-kira {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .testimonial-daniel {
+        background-position: top right 24px;
+    }
+}
